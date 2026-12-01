@@ -645,6 +645,7 @@ function reachInfo(o){
   if(!o.bothSides&&isIndoors(p.x,p.y)!==agentIndoors())return{ok:false,reason:agentIndoors()?'That is outside the cabin.':'That is inside the cabin.'};
   const r=(o.reach||5.5)+1;if(d>r)return{ok:false,reason:'It is '+Math.round(d)+' ft away; walk within '+Math.round(r)+' ft first.'};return{ok:true}}
 
+let FOREST_CELLS=null;
 const TERRAIN_FEATURES=['pond','stream','hill','ocean','beach','forest','cliffs'];
 function featurePoint(id){const a=S.agent;
   if(id==='pond')return pondEdgePoint(a.x,a.y);
@@ -654,6 +655,7 @@ function featurePoint(id){const a=S.agent;
   if(id==='ocean'){const s=islandS(a.x,a.y)||1;return{x:L.coast.cx+(a.x-L.coast.cx)/s,y:L.coast.cy+(a.y-L.coast.cy)/s}}
   if(id==='beach')return nearestIn(BEACH_PTS);
   if(id==='cliffs')return nearestIn(CLIFF_PTS);
+  if(id==='forest'&&S.fixes){if(grid[cellAt(a.x,a.y)]===T.FOREST)return{x:a.x,y:a.y};if(!FOREST_CELLS){FOREST_CELLS=[];for(let i=0;i<grid.length;i++)if(grid[i]===T.FOREST)FOREST_CELLS.push(cellCenter(i))}let b=null,bd=1e9;for(const q of FOREST_CELLS){const d=(q.x-a.x)*(q.x-a.x)+(q.y-a.y)*(q.y-a.y);if(d<bd){bd=d;b=q}}return b?{x:b.x,y:b.y}:null}
   if(id==='forest'){let b=null,bd=1e9;for(const t of TREES){const d=dist(t.x,t.y,a.x,a.y);if(d<bd){bd=d;b=t}}return b?{x:b.x,y:b.y}:null}
   return null}
 function resolveTarget(t){if(t==null||t==='')return null;if(typeof t==='object'&&t.id)t=t.id;const s=String(t).trim().toLowerCase().replace(/\s+/g,'_');
@@ -835,7 +837,7 @@ const ACTIONS={
       const pr=targetPerson(p.target);if(pr==='unseen')return{error:NOT_HERE(p.target)};
       if(pr){const o=pr.agent;const tx=o.level==='ground'?o.x:L.ladder.x,ty=o.level==='ground'?o.y:L.ladder.y+2;path=planPath(tx,ty,4,false);if(!path)return{error:'No walkable route to the person'+(O('cabin_door').state.open?'':' (the cabin door is closed)')+'.'};return startWalk(path,'Walking toward the person','the person')}
       if(p.target!=null&&p.target!==''){const r=needTarget(p,{memory:true});if(r.error)return r;
-        if(r.kind==='feature'){const fp=featurePoint(r.id);if(!fp)return{error:'Cannot find '+r.id};path=planPath(fp.x,fp.y,r.id==='hill'?8:7,false);desc='the '+r.id}
+        if(r.kind==='feature'){const fp=featurePoint(r.id);if(!fp)return{error:'Cannot find '+r.id};path=planPath(fp.x,fp.y,r.id==='hill'?8:(r.id==='forest'&&S.fixes?1:7),false);desc='the '+r.id}
         else{const o=r.o;if(isMine(o))return{error:'You are already carrying that.'};if(objLevel(o)==='platform')return{error:'That is at the top of the ladder. Walk to the ladder and climb.'};
           const p2=objPos(o);const reach=o.id==='ladder'?3.6:Math.max(3.6,(o.reach||5.5)-.3);path=o.id==='cabin'?(agentIndoors()?[]:planPath(DOOR_POS.x,DOOR_POS.y+3,3,false)):planPath(p2.x,p2.y,reach,false);desc=o.id==='cabin'?'the cabin door (outside)':'the '+o.name}}
       else if(isFinite(+p.x)&&isFinite(+p.y)&&p.x!==''&&p.y!==''){const x=+p.x,y=+p.y;let i=cellAt(x,y);if(x<0||y<0||x>W||y>H)return{error:'That point is off the map.'};
