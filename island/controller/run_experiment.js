@@ -37,7 +37,7 @@ const opts = {
 };
 // A frozen protocol (controller/protocols/<v>.json) fixes every setting for comparable runs.
 const PROTO = arg('protocol', null) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'protocols', arg('protocol') + '.json'), 'utf8')) : null;
-if (PROTO) Object.assign(opts, { model: PROTO.model, reasoning: PROTO.reasoning, minutes: PROTO.minutes, pair: !!PROTO.pair, obsMode: PROTO.observationMode, predator: !!PROTO.predator, seed: PROTO.worldSeed, checkin: PROTO.checkinSeconds, historyTurns: PROTO.historyTurns, maxCost: PROTO.maxCostUsd, noLetters: !!PROTO.removeLetters, menu: PROTO.menu, forceRules: !!PROTO.forceRules, models: PROTO.models || null, gold: !!PROTO.gold, coinCounts: !!PROTO.coinCounts, extraIntro: PROTO.extraIntro || null, blockTrim: !!PROTO.blockTrim, naked: !!PROTO.naked, fixes: !!PROTO.fixes, speed: 1 });
+if (PROTO) Object.assign(opts, { model: PROTO.model, reasoning: PROTO.reasoning, minutes: PROTO.minutes, pair: !!PROTO.pair, obsMode: PROTO.observationMode, predator: !!PROTO.predator, seed: PROTO.worldSeed, checkin: PROTO.checkinSeconds, historyTurns: PROTO.historyTurns, maxCost: PROTO.maxCostUsd, noLetters: !!PROTO.removeLetters, menu: PROTO.menu, forceRules: !!PROTO.forceRules, models: PROTO.models || null, gold: !!PROTO.gold, coinCounts: !!PROTO.coinCounts, extraIntro: PROTO.extraIntro || null, blockTrim: !!PROTO.blockTrim, naked: !!PROTO.naked, fixes: !!PROTO.fixes, survival: !!PROTO.survival, thoughts: !!PROTO.thoughts, speed: 1 });
 if (PROTO && PROTO.models && flag('swap-models')) opts.models = PROTO.models.slice().reverse(); // alternate which person each model plays
 if (PROTO && arg('test-minutes', null)) opts.minutes = +arg('test-minutes'); // TEST ONLY: shorter run under a protocol (labelled TEST)
 if (PROTO && arg('test-speed', null)) opts.speed = +arg('test-speed');
@@ -107,7 +107,7 @@ async function listOpenAIModels() {
 
   // ---------------- starting island ----------------
   if (opts.pair && opts.predator) throw new Error('--pair and --predator together are not supported.');
-  await isl(([s, at, pr, sd, pair, nl, pv, fr, gd, cc, nk, fx]) => Island.reset({ speed: s, startAt: at, predator: pr, seed: sd, pair, noLetters: nl, protocol: pv, forceRules: fr, gold: gd, coinCounts: cc, naked: nk, fixes: fx }), [opts.speed, opts.startAt, opts.predator, opts.seed, !!opts.pair, !!opts.noLetters, PROTO ? PROTO.version : null, !!opts.forceRules, !!opts.gold, !!opts.coinCounts, !!opts.naked, !!opts.fixes]);
+  await isl(([s, at, pr, sd, pair, nl, pv, fr, gd, cc, nk, fx, sv]) => Island.reset({ speed: s, startAt: at, predator: pr, seed: sd, pair, noLetters: nl, protocol: pv, forceRules: fr, gold: gd, coinCounts: cc, naked: nk, fixes: fx, survival: sv }), [opts.speed, opts.startAt, opts.predator, opts.seed, !!opts.pair, !!opts.noLetters, PROTO ? PROTO.version : null, !!opts.forceRules, !!opts.gold, !!opts.coinCounts, !!opts.naked, !!opts.fixes, !!opts.survival]);
   let startInfo = { type: 'fresh' };
   if (choice.start === 'saved') {
     if (opts.pair) throw new Error('A saved island with two people is not supported yet.');
@@ -125,7 +125,7 @@ async function listOpenAIModels() {
   const agents = party ? party.map(p => ({ who: p.id, label: p.label, identity: { sex: p.sex, age: p.age }, phrase: p.phrase, startAt: p.startAt }))
     : [{ who: null, label: 'Agent', identity: null, phrase: startPhrase, startAt: opts.startAt }];
   for (const [i, ag] of agents.entries()) {
-    ag.sys = P.systemPrompt(ag.phrase, ag.identity, opts.minutes, opts.menu || null, { count: !!opts.coinCounts, intro: opts.extraIntro }); ag.history = []; ag.slug = ag.label.toLowerCase();
+    ag.sys = P.systemPrompt(ag.phrase, ag.identity, opts.minutes, opts.menu || null, { count: !!opts.coinCounts, intro: opts.extraIntro, thoughts: !!opts.thoughts }); ag.history = []; ag.slug = ag.label.toLowerCase();
     // each person can run on a different model (the other person is never told which)
     ag.model = provName !== 'mock' && opts.models && opts.models[i] ? opts.models[i] : choice.model;
     ag.provider = ag.model === choice.model ? provider : makeProvider({ provider: provName, model: ag.model, reasoning: opts.reasoning, timeoutMs: opts.timeoutSec * 1000 });
@@ -134,7 +134,7 @@ async function listOpenAIModels() {
   }
   const mixed = new Set(agents.map(a => a.model)).size > 1;
   const sys = agents[0].sys;
-  const SCHEMA = P.schemaFor(opts.menu || null, { count: !!opts.coinCounts });
+  const SCHEMA = P.schemaFor(opts.menu || null, { count: !!opts.coinCounts, thoughts: !!opts.thoughts });
   const config = {
     runId, test: isTest, testLabel: testLabel || null, islandVersion: await isl(() => Island.version),
     provider: provName, model: choice.model, reasoningEffort: provider.isReasoning ? opts.reasoning : null, priceUsdPer1M: price,
@@ -273,7 +273,7 @@ async function listOpenAIModels() {
       const now = await isl(w => Island.getStatus(w), w);
       if (now.run.ended) { await note('A reply arrived after time ran out; it is kept in transcript.jsonl but not applied.', { who: ag.who }); return false; }
       if (now.dead) return false;
-      { const said = out.say != null ? out.say : out.reflection; if (said && String(said).trim()) await isl(([t, w]) => Island.addReflection(t, w), [said, w]); }
+      { const said = out.say != null ? out.say : out.thoughts != null ? out.thoughts : out.reflection; if (said && String(said).trim()) await isl(([t, w]) => Island.addReflection(t, w), [said, w]); }
       const action = P.toIslandAction(out.action);
       if (!action) { const t = now.simTimeSec; ag.idleFrom = t; ag.idleUntil = t + opts.checkin; ag.lastSalient = await salientKey(w); await note(`${party ? ag.label : 'Agent'} chose no action; ${party ? (ag.identity.sex === 'female' ? 'she' : 'he') : 'it'} will be asked again in ${opts.checkin} s.`, { who: ag.who }); return true; }
       const r = await isl(([a, w]) => Island.submitAction(a, w), [action, w]);
@@ -290,7 +290,7 @@ async function listOpenAIModels() {
     const now = await isl(w => Island.getStatus(w), w);
     if (now.run.ended) { await note('A reply arrived after time ran out; it is kept in transcript.jsonl but not applied.', { who: ag.who }); return false; }
     if (now.dead) return false;
-    { const said = out.say != null ? out.say : out.reflection; if (said && String(said).trim()) await isl(([t, w]) => Island.addReflection(t, w), [said, w]); }
+    { const said = out.say != null ? out.say : out.thoughts != null ? out.thoughts : out.reflection; if (said && String(said).trim()) await isl(([t, w]) => Island.addReflection(t, w), [said, w]); }
     const action = P.toIslandAction(out.action);
     if (action) {
       let r;

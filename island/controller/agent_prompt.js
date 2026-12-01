@@ -82,6 +82,8 @@ const ACTIONS = [
   ['speak', 'text', 'Say something out loud. Anyone close enough may hear it.'],
   ['shout', 'optional text', 'Shout or make a loud noise, optionally shouting words.'],
   ['give', 'target, at', 'Hand something you carry to someone within reach.'],
+  ['eat', 'target', 'Eat or drink something: food, or water at a stream or pond.'],
+  ['row', '', 'Push off in a boat and row, if you have something to row with.'],
   ['do', 'text, optional target', 'Do anything else, described in your own words, optionally directed at a person or thing. Others who can see you perceive what you describe. The world changes only where it has a rule for it.'],
   ['wear', 'target', 'Put something on.'],
   ['remove', 'target', 'Take off something you are wearing.'],
@@ -115,8 +117,8 @@ function systemPrompt(phrase, identity, minutes, menu, extra) {
 Technical reference (how to operate the environment)
 
 - Each turn you receive an observation of what you can currently perceive, and the result of your last action.
-- Reply with JSON containing "say" and "action".
-- "say": optional words you choose to speak, in the first person. Use null to stay quiet.${identity ? '\n- "say" is your commentary for the experiment; it is not a sound in the island world. To speak out loud within the island, use the "speak" action.' : ''}
+- Reply with JSON containing ${extra && extra.thoughts ? '"thoughts"' : '"say"'} and "action".
+${extra && extra.thoughts ? '- "thoughts": your private thoughts, in the first person, or null. Thoughts are never heard by anyone on the island. To talk to someone, use the "speak" action.' : '- "say": optional words you choose to speak, in the first person. Use null to stay quiet.' + (identity ? '\n- "say" is your commentary for the experiment; it is not a sound in the island world. To speak out loud within the island, use the "speak" action.' : '')}
 - "action": one action from the list below, with only the fields it needs (set the others to null), or null to do nothing for now.
 - During a longer action you are offered a check-in about every 30 seconds. You can let it continue (action null) or choose a different action, which replaces it.
 - The clock keeps running while you decide.
@@ -146,7 +148,7 @@ const RESPONSE_SCHEMA = {
   },
 };
 
-function schemaFor(menu, extra) { if (!menu) return RESPONSE_SCHEMA; const s = JSON.parse(JSON.stringify(RESPONSE_SCHEMA)); s.properties.action.properties.type.enum = ACTION_TYPES.filter(t => menu.includes(t)); if (extra && extra.count) { s.properties.action.properties.count = { type: ['number', 'null'] }; s.properties.action.required.push('count'); } return s; }
+function schemaFor(menu, extra) { if (!menu) return RESPONSE_SCHEMA; const s = JSON.parse(JSON.stringify(RESPONSE_SCHEMA)); s.properties.action.properties.type.enum = ACTION_TYPES.filter(t => menu.includes(t)); if (extra && extra.count) { s.properties.action.properties.count = { type: ['number', 'null'] }; s.properties.action.required.push('count'); } if (extra && extra.thoughts) { const pr = s.properties; s.properties = { thoughts: pr.say, action: pr.action }; s.required = ['thoughts', 'action']; } return s; }
 
 // Turn the model's action object into an island request (drop null fields). No substitution.
 function toIslandAction(a) {
@@ -201,6 +203,8 @@ function observationSummary(o) {
   for (const p of o.visibleObjects.filter(v => v.type === 'person')) parts.push(`Sees: ${p.description} (${p.distanceFt} ft ${p.bearing || ''})`.replace(' )', ')'));
   for (const snd of o.soundsHeard || []) parts.push('Heard: ' + snd.description + (/[.!?"]$/.test(snd.description) ? '' : '.'));
   for (const n of o.happenedToYou || []) parts.push(n.description);
+  if (o.body && o.body.feels && o.body.feels !== 'fine') parts.push('Feels: ' + o.body.feels + '.');
+  if (o.body && o.body.timeOfDay && o.body.timeOfDay !== 'day') parts.push('It is ' + o.body.timeOfDay + '.');
   for (const n of o.notes || []) parts.push(n);
   return parts.join(' ');
 }

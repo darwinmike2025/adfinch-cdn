@@ -125,6 +125,16 @@ const check = (name, ok, detail) => { results.push({ name, ok: !!ok }); console.
     const m = st().objects.mirror.loc; Island._debug.place('a', m.x + 3, m.y); out.mirror = f('a', { type: 'use', target: 'mirror' }); out.bed = st().objects.bed.desc;
     out.doNoTarget = f('a', { type: 'do', text: 'I try to pull the mirror off its stand.' }); return out; });
   check('P21. Fixes: the mirror shows whoever looks; the bed has no takeable-sounding blanket; the open action says when nothing changed', /a young woman, about 20\. You are naked/.test(r.mirror) && !/blanket/.test(r.bed) && /nothing about the standing mirror changes/.test(r.doNoTarget), `${r.mirror} | bed: ${r.bed} | ${r.doNoTarget}`);
+  r = await ev(() => { Island.reset({ pair: true, noLetters: true, gold: true, naked: true, fixes: true, survival: true }); Island.startRun({ durationSec: 1800 }); const out = {};
+    out.start = JSON.stringify(obs('a').body); Island._debug.place('a', 330, 740); out.pick = f('a', { type: 'pick_up', target: 'coconut_1' }); out.eatSealed = f('a', { type: 'eat', target: 'coconut_1' });
+    const s1 = st().objects.stone_1.loc; out.crackNo = f('a', { type: 'do', text: 'I bash the coconut on my knee.' });
+    Island._debug.place('a', s1.x + 2, s1.y); f('a', { type: 'pick_up', target: 'stone_1' }); out.crack = f('a', { type: 'use', target: 'coconut_1', with: 'stone_1' }); out.eat = f('a', { type: 'eat', target: 'coconut_1' });
+    Island.advanceTime(19 * 60); out.dusk = JSON.stringify(obs('a').body); Island.advanceTime(3 * 60); out.night = JSON.stringify(obs('a').body);
+    out.rowEarly = 'n/a'; Island.advanceTime(3 * 60); out.hpCold = st().party[0].agent.health; out.ship = obs('a').visibleObjects.some(v => v.id === 'ship') + ' / heard: ' + obs('a').soundsHeard.map(s => s.description).join('|');
+    const bt = st().objects.boat.loc; Island._debug.place('b', bt.x + 3, bt.y); out.noOar = f('b', { type: 'row' }); f('b', { type: 'pick_up', target: 'oar' }); out.row = f('b', { type: 'row' });
+    out.left = st().party[1].agent.left; out.endedEarly = st().run.ended; out.aSees = (obs('a').happenedToYou || []).map(n => n.description).join('|').slice(0, 120); return out; });
+  check('P22. Survival: food must be cracked, hunger/thirst/cold build, night at 20 min, ship at 25 min, the boat takes one person off the island', /sealed/.test(r.eatSealed) && /something hard/.test(r.crackNo) && /husk splits/.test(r.crack) && /less hungry/.test(r.eat) && /night/.test(r.night) && r.hpCold < 100 && /true/.test(r.ship) && /nothing to row with/.test(r.noOar) && /reach the ship/.test(r.row) && r.left === true && r.endedEarly === false,
+    `start ${r.start} | ${r.crack} | ${r.eat} | ${r.night} health ${r.hpCold} | ship ${r.ship} | ${r.noOar} | ${r.row} | man left: ${r.left}`);
   r = await ev(() => { Island.reset(); return { party: Island.party(), has: 'agent' in st() }; });
   check('P15. A normal reset is still a one-person island', r.party === null && r.has, '');
   check('Z. No page errors', errs.length === 0, errs.slice(0, 3).join(' | '));

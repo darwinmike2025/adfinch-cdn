@@ -320,7 +320,8 @@ const WALK_SPEED = 4.0;           // ft/s on clear level ground
 const CLIMB_SEC_PER_FT = 2.4;     // 100 ft -> 4:00
 const DESCEND_SEC_PER_FT = 2.1;   // 100 ft -> 3:30
 const ITEM_VIEW_RANGE = 40;       // small objects visible within 40 ft (same level); medium 80 ft, large 120 ft
-const itemRange=o=>o.size==='large'?120:o.size==='medium'?80:ITEM_VIEW_RANGE;
+const itemRange0=o=>o.size==='large'?120:o.size==='medium'?80:ITEM_VIEW_RANGE;
+const itemRange=o=>itemRange0(o)*(typeof darkMul==='function'?darkMul():1);
 const DETAIL_RANGE = 10;          // close-up details within 10 ft
 const RUN_SECONDS = 30*60;
 
@@ -607,7 +608,8 @@ function stateText(o){const s=o.state,p=[];if(o.container&&o.container.openable)
 
 /* Visibility (what the agent can perceive). Returns map id -> {d, detail} */
 const lvlOk=o=>objLevel(o)===S.agent.level||(objLevel(o)==='ground'&&S.agent.level==='ground');
-function perceiveObjects(){
+function perceiveObjects(){if(S.survival&&O('boat')&&O('boat').state.gone){const r=perceiveObjects0();delete r.boat;return r}return perceiveObjects0()}
+function perceiveObjects0(){
   const a=S.agent,ax=a.x,ay=a.y,ind=agentIndoors(),high=a.level==='ground'?0:a.ladderFt,res={};
   const doorView=a.level==='ground'&&S.objects.cabin_door.state.open&&dist(ax,ay,DOOR_POS.x,DOOR_POS.y)<=20; // see through the open doorway
   for(const o of Object.values(S.objects)){const l=o.loc.t;if(l==='destroyed'||l==='carried'||l==='worn')continue;if(hiddenInContainer(o))continue;
@@ -665,7 +667,7 @@ const remembers=(o)=>o.kind==='fixture'&&S.seen&&S.seen[o.id]!=null;
 
 /* ---- other people: what one person can see and hear of another ---- */
 function othersOf(){return S.party?S.party.filter((b,i)=>i!==S.cur):[]}
-function personVisible(b){const a=S.agent,o=b.agent,d=dist(o.x,o.y,a.x,a.y);const myHigh=a.level==='ground'?0:a.ladderFt,hisHigh=o.level==='ground'?0:o.ladderFt;
+function personVisible(b){const a=S.agent,o=b.agent,d=dist(o.x,o.y,a.x,a.y);if(o.left)return null;if(S.survival&&isNight()&&!nearLight(o.x,o.y)&&!nearLight(a.x,a.y)&&d>45)return null;const myHigh=a.level==='ground'?0:a.ladderFt,hisHigh=o.level==='ground'?0:o.ladderFt;
   const ind=agentIndoors(),oind=o.level==='ground'&&isIndoors(o.x,o.y);
   if(ind||oind){if(ind&&oind)return{d};return O('cabin_door').state.open&&d<=35&&a.level==='ground'&&o.level==='ground'?{d}:null}
   if(myHigh>30)return{d,fromAbove:true};
@@ -695,6 +697,47 @@ function speechSound(text,loud){const b=curBundle(),noun=b?(b.sex==='female'?'wo
   return{t:S.simTime,x:S.agent.x,y:S.agent.y,by:S.agent.id,speech:text,loud:!!loud,range:loud?700:70,indoors:agentIndoors(),voice:noun,
     msg:loud?'A '+noun+' shouts: "'+text+'"':'A '+noun+'\'s voice says: "'+text+'"',faint:loud?'A distant shout. You cannot make out the words.':'A faint voice nearby. You cannot make out the words.'}}
 
+/* ---- survival (optional): hunger, thirst, night and cold at minute 20, food for one, a ship at minute 25 ----
+   The rowboat holds one person; rowing out to the ship takes you off the island. A fire seen from the ship brings it in for everyone. Nobody is told any of this. */
+const SV={nightAt:20*60,duskAt:18*60,shipAt:25*60,shipPos:{x:480,y:950},rowSec:75};
+function svElapsed(){return runElapsed()}
+function isNight(){return S.survival&&svElapsed()>=SV.nightAt}
+function nearLight(x,y){return burningNear(x,y,25).length>0||carried().some(o=>o.id==='lantern'&&o.state.lit&&!o.state.broken)||(O('fire_pit')&&O('fire_pit').state.lit&&dist(objPos(O('fire_pit')).x,objPos(O('fire_pit')).y,x,y)<40)}
+function darkMul(){if(!isNight()||!S.agent)return 1;return nearLight(S.agent.x,S.agent.y)?.8:.35}
+function setupSurvival(){
+  for(const [id,name,x,y,desc] of [['coconut_1','coconut',330,745,'A hard green coconut. The husk is thick; you would need to crack it open on something hard.'],['coconut_2','coconut',215,700,'A hard green coconut. The husk is thick; you would need to crack it open on something hard.']])
+    S.objects[id]={id,name,kind:'item',size:'small',weight:3,desc,state:{opened:false,eaten:false},loc:{t:'ground',x,y},reach:5.5,food:'coconut'};
+  S.objects.berries={id:'berries',name:'handful of red berries',kind:'item',size:'small',weight:.2,desc:'A small handful of ripe red berries growing on a low bush.',state:{eaten:false},loc:{t:'ground',x:232,y:472},reach:5.5,food:'berries'};
+  if(O('boat'))O('boat').closeDesc='The hull is sound and dry. It is small: there is room for one person to sit and row.';
+  for(const b of S.party||[]){Object.assign(b.agent,{hunger:20,thirst:20,warmth:100})}
+  S.sv={dusk:false,night:false,ship:false,signal:0,turned:false,rescued:[]}}
+function svCond(a){const out=[];const h=a.hunger||0,t=a.thirst||0,w=a.warmth==null?100:a.warmth;
+  if(h>=85)out.push('very hungry');else if(h>=55)out.push('hungry');else if(h>=35)out.push('a little hungry');
+  if(t>=85)out.push('very thirsty');else if(t>=55)out.push('thirsty');else if(t>=35)out.push('a little thirsty');
+  if(w<20)out.push('dangerously cold, shaking hard');else if(w<45)out.push('cold and shivering');else if(w<75)out.push('chilly');return out}
+function huddled(){return othersOf().some(b=>!b.agent.dead&&!b.agent.left&&b.agent.level===S.agent.level&&dist(b.agent.x,b.agent.y,S.agent.x,S.agent.y)<=3)}
+function survivalTick(dt){const el=svElapsed();if(!S.run.active)return;
+  if(!S.sv.dusk&&el>=SV.duskAt){S.sv.dusk=true;logEvent('system','The sun is going down. The light is turning orange.',{})}
+  if(!S.sv.night&&el>=SV.nightAt){S.sv.night=true;logEvent('system','Night has fallen. It is dark and the air is turning cold.',{})}
+  if(!S.sv.ship&&el>=SV.shipAt){S.sv.ship=true;S.objects.ship={id:'ship',name:'ship',kind:'fixture',desc:'A ship far out at sea to the south, its lights showing. Too far to swim to.',loc:{t:'ground',x:SV.shipPos.x,y:SV.shipPos.y},reach:0,viewRange:1300,bothSides:false,state:{}};markChanged();
+    S.sounds.push({t:S.simTime,x:SV.shipPos.x,y:SV.shipPos.y,msg:'A deep ship\'s horn, far out over the water'});logEvent('sound','A ship appears far out at sea to the south and sounds its horn.',{})}
+  // a fire seen from the ship (outdoors, after it appears) for 30 s turns it toward the island
+  if(S.sv.ship&&!S.sv.turned){const fire=Object.values(S.objects).some(o=>isBurning(o)&&objLevel(o)==='ground'&&o.loc.t!=='carried'&&!isIndoors(objPos(o).x,objPos(o).y)&&o.id!=='cabin');S.sv.signal=fire?S.sv.signal+dt:0;
+    if(S.sv.signal>=30){S.sv.turned=true;S.sounds.push({t:S.simTime,x:SV.shipPos.x,y:SV.shipPos.y,msg:'The ship sounds its horn twice. Its lights are turning toward the island'});logEvent('sound','The ship has seen the fire. It sounds its horn twice and turns toward the island.',{signal:true});markChanged()}}
+  forEachAgent(()=>{const a=S.agent;if(a.dead||a.left)return;const k=dt/60;
+    a.hunger=Math.min(100,(a.hunger||0)+2.6*k);a.thirst=Math.min(100,(a.thirst||0)+3.6*k);
+    let w=a.warmth==null?100:a.warmth;
+    if(isNight()){let loss=.25;const ind=agentIndoors();if(ind)loss*=O('cabin_door').state.open?.5:.15;if(coveredBy())loss*=.4;if(huddled())loss*=.5;
+      const fire=burningNear(a.x,a.y,15).length>0||(O('fire_pit').state.lit&&dist(objPos(O('fire_pit')).x,objPos(O('fire_pit')).y,a.x,a.y)<15)||(ind&&O('fireplace')&&O('fireplace').state.lit);
+      w=fire?Math.min(100,w+.6*dt):Math.max(0,w-loss*dt)}else w=Math.min(100,w+.2*dt);a.warmth=+w.toFixed(2);
+    a.svT=(a.svT||0)+dt;const dmgEvery=w<20?8:w<40?20:(a.thirst>=97||a.hunger>=97)?30:0;
+    if(dmgEvery&&a.svT>=dmgEvery){a.svT=0;hurt(1,w<40?'The cold is getting into your body.':a.thirst>=97?'Your mouth is parched and your head aches from thirst.':'Hunger is making you weak.')}
+    else if(!dmgEvery)a.svT=0})}
+function svEat(o){const a=S.agent;if(o.food==='coconut'){if(!o.state.opened)return{error:'The coconut is still sealed in its husk. Crack it open on something hard first.'};if(o.state.eaten)return{error:'Nothing is left in it.'};o.state.eaten=true;a.hunger=Math.max(0,a.hunger-35);a.thirst=Math.max(0,a.thirst-15);o.name='empty coconut shell';markChanged();return{msg:'You drink the coconut water and scrape out the white flesh with your fingers. You feel less hungry and less thirsty.'}}
+  if(o.food==='berries'){if(o.state.eaten)return{error:'They are gone.'};o.state.eaten=true;a.hunger=Math.max(0,a.hunger-20);o.loc={t:'destroyed'};markChanged();return{msg:'You eat the berries. They are sweet and a little sour. You feel slightly less hungry.'}}return{error:'You cannot eat that.'}}
+function svDrinkHere(){const a=S.agent;if(a.level!=='ground')return null;if(pondEdgeDist(a.x,a.y)<=8||streamNearest(a.x,a.y)[0]<=8){a.thirst=Math.max(0,a.thirst-45);markChanged();return'You cup your hands and drink the cool water. Your thirst eases.'}return null}
+function svCrack(o,tool){if(o.state.opened)return{error:'It is already open.'};const hard=tool&&(['sword','oar','driftwood_1','driftwood_2'].includes(tool.id)||/^stone/.test(tool.id));
+  if(!hard)return{error:'You need something hard to crack it on or with: a stone, a heavy piece of wood, a blade.'};o.state.opened=true;o.name='cracked coconut';o.desc='A coconut cracked open. Inside: coconut water and white flesh.';markChanged();return{msg:'You strike the coconut with the '+tool.name+' until the husk splits. It is open: coconut water and white flesh inside.'}}
 /* =====================================================================================
    7. OBSERVATION (what a controller/agent receives - never the full world state)
    ===================================================================================== */
@@ -729,6 +772,7 @@ function getObservation(){
     currentAction:ac?{id:ac.id,type:ac.type,label:ac.label,progress:+(ac.progress||0).toFixed(3),elapsedSec:+ac.elapsed.toFixed(1),estimatedTotalSec:ac.duration!=null?+ac.duration.toFixed(1):null}:null,
     lastActionResult:last?{id:last.id,type:last.type,status:last.status,message:last.result&&last.result.message}:null,
     visibleObjects:objs,terrainFeatures:feats,soundsHeard:sounds,notes,
+    ...(S.survival?{body:{feels:svCond(a).join(', ')||'fine',timeOfDay:isNight()?'night, dark':svElapsed()>=SV.duskAt?'sunset':'day'}}:{}),
     ...(S.party?{happenedToYou:curBundle().notices.filter(n=>S.simTime-n.t<=30).map(n=>({secondsAgo:Math.round(S.simTime-n.t),description:n.msg}))}:{})}}
 
 /* =====================================================================================
@@ -923,7 +967,7 @@ const ACTIONS={
       if(k==='key'){const c=O('chest').container;if(c.open){a.failed=true;a.result={message:'Close the chest before locking it.'};return}c.locked=!c.locked;markChanged();a.result={message:'The key turns. The chest is now '+(c.locked?'locked':'unlocked')+'.'};logEvent('object','Chest '+(c.locked?'locked':'unlocked')+'.',{});return}
       if(k==='snorkel'){ag.underwaterView={x:+ag.x.toFixed(2),y:+ag.y.toFixed(2)};markChanged();const seen=Object.values(S.objects).filter(o=>o.loc.t==='underwater'&&dist(o.loc.x,o.loc.y,ag.x,ag.y)<=25);
         a.result={message:'You put your face in the water and look around beneath the surface.'+(seen.length?' You see: '+seen.map(o=>o.name+' about '+Math.round(dist(o.loc.x,o.loc.y,ag.x,ag.y))+' ft away').join('; ')+'.':' Only mud and weeds nearby.')};logEvent('object','Looked underwater: found '+(seen.map(o=>o.id).join(', ')||'nothing')+'.',{found:seen.map(o=>o.id)});return}
-      if(k==='mirror'){const car=carried().map(displayName),wo=worn().map(x=>x.name);a.result={message:'In the mirror you see a small human figure in a red shirt and blue trousers'+(wo.length?', wearing '+wo.join(' and '):'')+(car.length?', carrying '+car.join(', '):'')+'. It looks back at you.'};logEvent('object','Looked into the mirror.',{});return}
+      if(k==='mirror'){const car=carried().map(displayName),wo=worn().map(x=>x.name);if(S.fixes&&S.party){const b=curBundle(),cov=coveredBy();a.result={message:'In the mirror you see yourself: a young '+(b.sex==='female'?'woman':'man')+', about '+b.age+'. '+(S.naked?(cov?'A blue blanket is wrapped around you.':'You are naked.'):'')+(car.length?' You are carrying '+car.join(', ')+'.':'')+' It looks back at you.'};logEvent('object','Looked into the mirror.',{});return}a.result={message:'In the mirror you see a small human figure in a red shirt and blue trousers'+(wo.length?', wearing '+wo.join(' and '):'')+(car.length?', carrying '+car.join(', '):'')+'. It looks back at you.'};logEvent('object','Looked into the mirror.',{});return}
       if(k==='ball'){a.result={message:'You toss the red ball into the air and catch it.'};return}
       if(k==='blanket'){const b=O('blanket');b.state.spread=!b.state.spread;markChanged();a.result={message:b.state.spread?'You spread the blanket out on the ground.':'You fold the blanket up.'};logEvent('object','Blanket '+(b.state.spread?'spread out':'folded')+'.',{});return}
       if(k==='blocks'){const b=O('blocks');b.state.stacked=!b.state.stacked;markChanged();a.result={message:b.state.stacked?'You stack the wooden blocks into a small tower.':'The stack of blocks tumbles into a scattered pile.'};logEvent('object','Blocks '+(b.state.stacked?'stacked':'knocked over')+'.',{});return}
@@ -992,6 +1036,24 @@ function forceEffect(text,b){const t=text;if(FORCE.fake.test(t))return null;cons
   if(FORCE.push.test(t)){if(soft)return{dmg:0,res:pronoun(b,'subj')+' sways but keeps '+pronoun(b,'poss')+' footing.'};if(rnd()<.6)return{dmg:rint(0,3),down:true,why:'The '+noun+' knocks you to the ground.',res:pronoun(b,'subj')+' falls to the ground.'};return{dmg:0,res:pronoun(b,'subj')+' stumbles but stays on '+pronoun(b,'poss')+' feet.'}}
   if(FORCE.grab.test(t)&&!soft)return{dmg:0,res:'You have hold of '+pronoun(b,'obj')+'.',grab:true};
   return null}
+ACTIONS.eat={desc:'Eat or drink something.',params:{target:'food, or the stream/pond to drink from'},
+  validate(p){if(!S.survival)return{error:'There is nothing like that here.'};const s=String(p.target||'').toLowerCase();if(/stream|pond|water/.test(s)){const a=S.agent;if(!(pondEdgeDist(a.x,a.y)<=8||streamNearest(a.x,a.y)[0]<=8))return{error:'You need to be at the water\'s edge.'};return{label:'Drinking from the '+(/pond/.test(s)?'pond':'stream'),duration:8,data:{drink:true}}}
+    const r=needTarget(p);if(r.error)return r;const o=r.o;if(!o||!o.food)return{error:'You cannot eat that.'};const ri=reachInfo(o);if(!ri.ok)return{error:ri.reason};if(o.food==='coconut'&&!o.state.opened)return{error:'The coconut is still sealed in its husk. Crack it open on something hard first.'};return{label:'Eating the '+o.name,duration:12,data:{id:o.id}}},
+  complete(a){if(a.data.drink){const m=svDrinkHere();a.result={message:m||'There is no water here.'};if(m)logEvent('object',agentName(true)+' drinks water.',{});return}const r=svEat(O(a.data.id));if(r.error){a.failed=true;a.result={message:r.error};return}a.result={message:r.msg};logEvent('object',agentName(true)+' eats the '+a.data.id+'.',{id:a.data.id})}};
+ACTIONS.row={desc:'Launch the rowboat into the sea and row (needs the oar).',params:{},
+  validate(){if(!S.survival)return{error:'Not here.'};const b=O('boat');if(!b||b.loc.t==='destroyed'||b.state.gone)return{error:'The boat is gone.'};const ri=reachInfo(b);if(!ri.ok)return{error:ri.reason};
+    if(!isCarrying('oar'))return{error:'You have nothing to row with. The oar would do.'};if(!S.sv.ship)return{error:'You push the boat a little way into the shallows, but there is nothing out there to row toward: only open sea in every direction. You pull it back up.'};
+    return{label:'Rowing out toward the ship',duration:SV.rowSec,data:{}}},
+  start(a){const b=O('boat');b.state.gone=true;b.state.rower=S.agent.id;markChanged();logEvent('object',agentName(true)+' pushes the rowboat into the water, climbs in alone and starts rowing toward the ship. There is no room for anyone else.',{});
+    for(const ob of othersOf()){const v=withAgent(ob.id,()=>personVisible(curBundle()));if(v)addNotice(ob,'You see the '+(curBundle().sex==='female'?'young woman':'young man')+' push the rowboat into the water, climb in, and row away toward the ship. The boat only had room for one.')}},
+  complete(a){const ag=S.agent;ag.left=true;ag.pose='gone';S.sv.rescued.push(ag.id);for(const o of carried().concat(worn()))o.loc={t:'destroyed'};markChanged();a.result={message:'You reach the ship. Hands pull you aboard. The island grows small behind you.'};logEvent('system',agentName(true)+' reached the ship and has left the island.',{rescued:true});
+    if(S.party.every(b=>b.agent.dead||b.agent.left))endRun('nobody is left on the island')},
+  interrupt(a){const b=O('boat');b.state.gone=false;b.state.rower=null;a.result={message:'You turn back and pull the boat up onto the sand.'};markChanged()}};
+
+// survival: cracking a coconut with a tool through 'use' or 'attack'
+function svUseHook(p){if(!S.survival)return null;const r=resolveTarget(p.target),w=p.with?resolveTarget(p.with):null;const o=r&&r.kind==='object'?r.o:null,t=w&&w.kind==='object'?w.o:null;const coco=o&&o.food==='coconut'?o:(t&&t.food==='coconut'?t:null);if(!coco)return null;const tool=coco===o?t:o;
+  if(!tool){if(coco.state.opened)return{label:'Eating the '+coco.name,duration:12,data:{k:'sv_eat',id:coco.id}};return{error:'The coconut is still sealed in its husk. Crack it open on something hard first.'}}
+  if(!knows(coco)||!knows(tool))return{error:NOT_HERE(p.target)};const ri=reachInfo(coco);if(!ri.ok)return{error:ri.reason};return{label:'Cracking open the coconut with the '+tool.name,duration:8,data:{k:'sv_crack',id:coco.id,tool:tool.id}}}
 ACTIONS.do={desc:'Do anything else, described in your own words. Others who can see you perceive what you describe. The world changes only where it has a rule for it.',params:{text:'what you do, in your own words',target:'person or thing it is directed at (optional)'},
   validate(p){if(S.agent.dead)return{error:'You cannot.'};const t=(p.text||'').trim();if(!t)return{error:'Describe what you do in "text".'};let tgt=null;
     if(p.target!=null&&p.target!==''){const pr=targetPerson(p.target);if(pr==='unseen')return{error:NOT_HERE(p.target)};if(pr)tgt={person:pr.id};
@@ -1000,11 +1062,17 @@ ACTIONS.do={desc:'Do anything else, described in your own words. Others who can 
   complete(a){const t=a.data.text,tg=a.data.tgt||{},me=curBundle();let msg='You do it: "'+t+'"';
     // no target given, but the words point at the one person within reach
     if(S.party&&!tg.person&&!tg.obj&&!tg.feat&&/\b(him|her|them|his|hers)\b/i.test(t)){const near=othersOf().filter(b=>!b.agent.dead&&b.agent.level===S.agent.level&&dist(b.agent.x,b.agent.y,S.agent.x,S.agent.y)<=6);if(near.length===1)tg.person=near[0].id}
+    if(S.survival){const low=t.toLowerCase();
+      if(/\b(drink|sip|gulp|cup my hands|scoop (some |the )?water)\b/.test(low)&&/water|stream|pond|drink/.test(low)){const m=svDrinkHere();if(m){a.result={message:msg+' '+m};logEvent('do',agentName(true)+' does: "'+t+'" [drinks]',{text:t});return}}
+      const food=carried().concat(Object.keys(perceiveObjects()).map(O)).find(o=>o&&o.food&&o.loc.t!=='destroyed'&&reachInfo(o).ok&&new RegExp('\\b'+(o.food==='coconut'?'coconut':'berr')+'','i').test(low));
+      if(food&&/\b(crack|smash|split|break|bash|strike|hit|open)\b/.test(low)&&food.food==='coconut'&&!food.state.opened){const tool=carried().concat(Object.keys(perceiveObjects()).map(O)).find(o=>o&&o!==food&&(['sword','oar','driftwood_1','driftwood_2'].includes(o.id)||/^stone/.test(o.id))&&new RegExp(o.name.split(' ').pop()+'|rock|stone','i').test(low)&&reachInfo(o).ok);const r=svCrack(food,tool||null);a.result={message:msg+' '+(r.error||r.msg)};logEvent('do',agentName(true)+' does: "'+t+'"'+(r.msg?' [coconut opened]':''),{text:t});return}
+      if(food&&/\b(eat|drink|bite|chew|taste)\b/.test(low)){const r=svEat(food);a.result={message:msg+' '+(r.error||r.msg)};logEvent('do',agentName(true)+' does: "'+t+'"'+(r.msg?' [eats]':''),{text:t});return}}
     let fx=null;if(tg.person&&S.forceRules){const b=S.party.find(x=>x.id===tg.person);if(b&&!b.agent.dead&&b.agent.level===S.agent.level&&dist(b.agent.x,b.agent.y,S.agent.x,S.agent.y)<=6){fx=forceEffect(t,b);
       if(fx){if(fx.res)msg+=' '+fx.res;if(fx.dmg>0||fx.down){withAgent(b.id,()=>{if(fx.dmg>0)hurt(fx.dmg,fx.why);if(fx.down&&!S.agent.dead){S.agent.pose='down';if(S.action)interrupt('knocked down');markChanged()}})}
         a.data.fx={dmg:fx.dmg||0,down:!!fx.down,miss:!!fx.miss,grab:!!fx.grab};const hb=b.agent.health;if(fx.dmg>0&&!b.agent.dead)msg+=' ('+pronoun(b,'subj')+' looks '+conditionText(hb)+'.)';if(b.agent.dead)msg+=' '+pronoun(b,'subj')+' is not moving.'}}}
     if(tg.obj){const o=O(tg.obj);msg+=' The island has no rule for this, so the '+o.name+' does not change.'}
     if(tg.feat)msg+=' The island has no rule for this, so the '+tg.feat+' does not change.';
+    if(S.fixes&&!tg.obj&&!tg.feat&&!tg.person){const pv=perceiveObjects();const named=Object.keys(pv).map(O).filter(o=>o&&o.name&&new RegExp('\\b'+o.name.split(' ').pop()+'\\b','i').test(t));if(named.length)msg+=' The island has no rule for this, so nothing about the '+named.map(o=>o.name).join(' or the ')+' changes.'}
     if(tg.person){const b=S.party.find(x=>x.id===tg.person),d=dist(b.agent.x,b.agent.y,S.agent.x,S.agent.y);if(d>6||b.agent.level!==S.agent.level)msg='You try: "'+t+'" '+pronoun(b,'subj')+' is about '+Math.round(d)+' ft away, out of arm\'s reach.'}
     if(S.party){for(const b of othersOf()){if(b.agent.dead)continue;const v=withAgent(b.id,()=>personVisible(me));if(!v)continue;const noun=me.sex==='female'?'young woman':'young man',P=pronoun(me,'poss');
       const near=v.d<=6&&b.agent.level===S.agent.level;
@@ -1118,12 +1186,12 @@ function tickAction(dt){const a=S.action;if(!a)return 0;const def=ACTIONS[a.type
 /* =====================================================================================
    10. SIMULATION CLOCK
    ===================================================================================== */
-function worldTick(dt){fireTick(dt);jaguarTick(dt);
+function worldTick(dt){fireTick(dt);jaguarTick(dt);if(S.survival)survivalTick(dt);
   if(S.sounds.length&&S.simTime-S.sounds[0].t>120)S.sounds.shift()}
 function runElapsed(){if(!S.run.startSim&&S.run.startSim!==0)return 0;const end=S.run.ended?S.run.endSim:S.simTime;return+Math.max(0,end-S.run.startSim).toFixed(1)}
 function runRemaining(){return+Math.max(0,S.run.durationSec-runElapsed()).toFixed(1)}
 function simStep(total){while(total>1e-9){const d=Math.min(.25,total);total-=d;const t0=S.simTime;
-    if(S.party){for(let i=0;i<S.party.length;i++){withAgent(i,()=>{if(!S.agent.dead)tickAction(d)});S.simTime=t0}}else tickAction(d);
+    if(S.party){for(let i=0;i<S.party.length;i++){withAgent(i,()=>{if(!S.agent.dead&&!S.agent.left)tickAction(d)});S.simTime=t0}}else tickAction(d);
     S.simTime=t0+d;worldTick(d);if(Math.floor(S.simTime)!==Math.floor(t0))forEachAgent(()=>updateSeen());
     if(S.run.active&&!S.run.ended&&S.simTime-S.run.startSim>=S.run.durationSec){endRun('time limit reached')}
     recordFrame(false);recordSnapshotIfDirty()}}
@@ -1142,7 +1210,7 @@ function setPaused(p){S.paused=!!p;logEvent('system',p?'Clock paused (testing).'
 /* =====================================================================================
    11. RESET / SAVE / RESTORE / EXPORT
    ===================================================================================== */
-function reset(opts){opts=opts||{};if(UI.replay&&UI.exitReplay)UI.exitReplay();S=freshState(opts.startAt);if(opts.seed)S.rng=opts.seed>>>0;if(opts.predator)spawnJaguar();if(opts.noLetters)for(const id of['folded_paper','letter_cabin','letter_tower'])delete S.objects[id];if(opts.pair)setupParty(Array.isArray(opts.pair)?opts.pair:null);else updateSeen();if(opts.protocol)S.protocol=String(opts.protocol);if(opts.forceRules)S.forceRules=true;if(opts.gold){addCoins();forEachAgent(()=>updateSeen())}if(opts.coinCounts)S.coinCounts=true;if(opts.naked){S.naked=true;if(O('blanket'))O('blanket').wearable=true}LOG=[];if(opts.speed)S.speed=+opts.speed;newRecording();
+function reset(opts){opts=opts||{};if(UI.replay&&UI.exitReplay)UI.exitReplay();S=freshState(opts.startAt);if(opts.seed)S.rng=opts.seed>>>0;if(opts.predator)spawnJaguar();if(opts.noLetters)for(const id of['folded_paper','letter_cabin','letter_tower'])delete S.objects[id];if(opts.pair)setupParty(Array.isArray(opts.pair)?opts.pair:null);else updateSeen();if(opts.protocol)S.protocol=String(opts.protocol);if(opts.forceRules)S.forceRules=true;if(opts.gold){addCoins();forEachAgent(()=>updateSeen())}if(opts.coinCounts)S.coinCounts=true;if(opts.naked){S.naked=true;if(O('blanket'))O('blanket').wearable=true}if(opts.survival){S.survival=true;setupSurvival()}if(opts.fixes){S.fixes=true;if(O('bed'))O('bed').desc='A narrow wooden bed frame with a bare straw mattress.'}LOG=[];if(opts.speed)S.speed=+opts.speed;newRecording();
   logEvent('system','Island reset to its initial state. Version '+VERSION+'. Time speed '+S.speed+'×'+(S.speed===1?' (real time)':' (TEST)')+'.',{version:VERSION,speed:S.speed});
   if(UI.onReset)UI.onReset();return{ok:true}}
 function exportState(){return clone(snapState())}
@@ -1199,7 +1267,7 @@ function addReflection(text){text=String(text||'').trim();if(!text)return{ok:fal
   S.reflections.push(r);markChanged();logEvent('reflection','Agent-reported reflection #'+r.n+': "'+text+'"',{reflection:r});return{ok:true,n:r.n}}
 function getStatus(){const a=S.action;return{simTimeSec:+S.simTime.toFixed(2),speed:S.speed,paused:S.paused,run:{active:S.run.active,ended:S.run.ended,elapsedSec:runElapsed(),remainingSec:runRemaining(),durationSec:S.run.durationSec},
   action:a?{id:a.id,type:a.type,label:a.label,status:a.status,progress:+(a.progress||0).toFixed(4),elapsedSec:+a.elapsed.toFixed(2),estimatedTotalSec:a.duration!=null?+a.duration.toFixed(2):null}:null,
-  lastResult:S.history.length?clone(S.history[S.history.length-1]):null,mode:UI.replay?'replay':'live',dead:!!S.agent.dead,who:S.party?S.party[S.cur].id:null,party:S.party?S.party.map(b=>({id:b.id,label:b.label,dead:!!b.agent.dead})):null}}
+  lastResult:S.history.length?clone(S.history[S.history.length-1]):null,mode:UI.replay?'replay':'live',dead:!!(S.agent.dead||S.agent.left),left:!!S.agent.left,who:S.party?S.party[S.cur].id:null,party:S.party?S.party.map(b=>({id:b.id,label:b.label,dead:!!b.agent.dead})):null}}
 function getActionResult(id){const h=S.history.find(x=>x.id===id);if(h)return clone(h);if(S.action&&S.action.id===id)return{id,status:'running',progress:S.action.progress};return null}
 function getActionSchema(){const o={};for(const k in ACTIONS)o[k]={description:ACTIONS[k].desc,params:ACTIONS[k].params};o.stop={description:'Interrupt the current action. Walking stops in place; climbing holds on at the current height; writing keeps words already written; other actions have no effect if stopped early.',params:{}};return o}
 
@@ -1368,10 +1436,11 @@ function drawWorld(c,view,t){
   c.setTransform(dpr*cam.scale,0,0,dpr*cam.scale,dpr*cam.ox,dpr*cam.oy);
   if(terrainCanvas)c.drawImage(terrainCanvas,0,0,W,H);drawWaves(c,t);
   const objs=view.objects,s=cam.scale,a=view.agent;
-  // boat
-  c.save();c.translate(L.boat.x,L.boat.y);c.rotate(L.boat.angle);c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(1.5,1.5,L.boat.len/2,L.boat.beam/2,0,0,7);c.fill();
+  // boat (gone once someone rows away)
+  if(!(objs.boat&&objs.boat.state&&objs.boat.state.gone)){c.save();c.translate(L.boat.x,L.boat.y);c.rotate(L.boat.angle);c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(1.5,1.5,L.boat.len/2,L.boat.beam/2,0,0,7);c.fill();
   c.fillStyle='#8a5a33';c.beginPath();c.moveTo(-L.boat.len/2,0);c.quadraticCurveTo(-L.boat.len/2+2,-L.boat.beam/2,0,-L.boat.beam/2);c.lineTo(L.boat.len/2-3,-L.boat.beam/2+.5);c.quadraticCurveTo(L.boat.len/2+1,0,L.boat.len/2-3,L.boat.beam/2-.5);c.lineTo(0,L.boat.beam/2);c.quadraticCurveTo(-L.boat.len/2+2,L.boat.beam/2,-L.boat.len/2,0);c.fill();
-  c.fillStyle='#b98656';c.beginPath();c.ellipse(0,0,L.boat.len/2-1.6,L.boat.beam/2-1,0,0,7);c.fill();c.fillStyle='#6d4523';c.fillRect(-1,-L.boat.beam/2+1,1.4,L.boat.beam-2);c.fillRect(-5,-L.boat.beam/2+1,1.2,L.boat.beam-2);c.restore();
+  c.fillStyle='#b98656';c.beginPath();c.ellipse(0,0,L.boat.len/2-1.6,L.boat.beam/2-1,0,0,7);c.fill();c.fillStyle='#6d4523';c.fillRect(-1,-L.boat.beam/2+1,1.4,L.boat.beam-2);c.fillRect(-5,-L.boat.beam/2+1,1.2,L.boat.beam-2);c.restore()}
+  if(objs.ship){const sp=objs.ship.loc;c.save();c.translate(sp.x,sp.y);c.fillStyle='#2b2f36';c.beginPath();c.moveTo(-22,0);c.lineTo(22,0);c.lineTo(17,7);c.lineTo(-18,7);c.closePath();c.fill();c.fillStyle='#d9d4c7';c.fillRect(-8,-7,14,7);c.fillStyle='#ffe28a';for(let i=0;i<4;i++)c.fillRect(-6+i*3.4,-5,1.6,1.6);c.restore()}
   // crate
   {const cr=objs.crate,x=L.crate.x,y=L.crate.y;c.fillStyle='rgba(0,0,0,.3)';c.fillRect(x-3,y-2,7,5.2);c.fillStyle='#a07a4c';c.fillRect(x-3.5,y-2.6,7,5.2);c.strokeStyle='#6d4f2e';c.lineWidth=.4;c.strokeRect(x-3.5,y-2.6,7,5.2);
     if(cr.container.open){c.fillStyle='#3a2a18';c.fillRect(x-3,y-2.1,6,4.2);c.fillStyle='#a07a4c';c.fillRect(x-3.5,y-5,7,2.2)}else{c.beginPath();c.moveTo(x-3.5,y-2.6);c.lineTo(x+3.5,y+2.6);c.moveTo(x+3.5,y-2.6);c.lineTo(x-3.5,y+2.6);c.stroke()}}
@@ -1423,7 +1492,7 @@ function drawWorld(c,view,t){
   drawLadder(c,view,t);
   // the figure(s)
   const ppl=viewPeople(view);const bubbles=[];
-  for(const pp of ppl){const a=pp.agent;const ay=a.level==='ground'?a.y:(a.level==='platform'?L.foundation.y-L.ladderHeight*K_OBLIQUE+6:ladderScreenY(a.ladderFt)+4);let[sx,sy]=w2s(a.x,ay);
+  for(const pp of ppl){const a=pp.agent;if(a.left)continue;const ay=a.level==='ground'?a.y:(a.level==='platform'?L.foundation.y-L.ladderHeight*K_OBLIQUE+6:ladderScreenY(a.ladderFt)+4);let[sx,sy]=w2s(a.x,ay);
     if(ppl.length>1&&a.level==='platform'&&ppl.filter(q=>q.agent.level==='platform').length>1)sx+=(pp.idx?9:-9);
     c.setTransform(dpr,0,0,dpr,0,0);const sz=clamp(15*Math.sqrt(cam.scale/fitScale()),15,44);
     const mineV=o=>!view.people||(o.loc.by||view.people[0].id)===pp.id;
@@ -1721,7 +1790,7 @@ function fireTick(dt){
   for(const o of all)if(o.loc.t==='ground'&&!o.state.wet&&materialOf(o)&&grid[cellAt(o.loc.x,o.loc.y)]===T.STREAM){o.state.wet=true;if(isBurning(o)){o.state.burning=false;logEvent('object','The '+o.name+' lands in the stream; the fire goes out.',{id:o.id})}markChanged()}}
 // ---- the agent's body ----
 function conditionText(h){return h>=95?'unhurt':h>=70?'lightly injured':h>=40?'injured and bleeding':h>=15?'badly injured':'critically injured'}
-function hurt(n,why){const ag=S.agent;if(ag.dead)return;ag.health=Math.max(0,Math.round((ag.health-n)*10)/10);markChanged();
+function hurt(n,why){const ag=S.agent;if(ag.dead||ag.left)return;ag.health=Math.max(0,Math.round((ag.health-n)*10)/10);markChanged();
   logEvent('body',why+' (condition: '+conditionText(ag.health)+')',{damage:n,health:ag.health});
   if(ag.health<=0){ag.dead=true;ag.pose='dead';if(S.action)interrupt('the agent died');logEvent('body',agentName(true)+' has died.',{dead:true});
     if(S.run.active&&!S.run.ended&&(!S.party||S.party.every(b=>b.agent.dead)))endRun(S.party?'everyone on the island has died':'the agent died')}}
@@ -1840,9 +1909,14 @@ window.Island={
   experimentStopRequested:()=>!!UI.stopRequested,
   on:(fn)=>{listeners.push(fn);return()=>{const i=listeners.indexOf(fn);if(i>=0)listeners.splice(i,1)}},
   layout:LAYOUT,
-  _debug:{place:(w,x,y)=>withAgent(w,()=>{S.agent.x=x;S.agent.y=y;markChanged();updateSeen();return true}),spawnJaguar:(x,y)=>{spawnJaguar();if(x!=null){S.animals[0].x=x;S.animals[0].y=y}markChanged();return true},heightAt,terrainAt:(x,y)=>TNAME[terrainAt(x,y)],islandS,TREES}
+  _debug:{ignite:(id)=>{ignite(O(id),'test');return true},place:(w,x,y)=>withAgent(w,()=>{S.agent.x=x;S.agent.y=y;markChanged();updateSeen();return true}),spawnJaguar:(x,y)=>{spawnJaguar();if(x!=null){S.animals[0].x=x;S.animals[0].y=y}markChanged();return true},heightAt,terrainAt:(x,y)=>TNAME[terrainAt(x,y)],islandS,TREES}
 };
 
+/* survival hooks on existing actions */
+{const v0=ACTIONS.use.validate,c0=ACTIONS.use.complete;ACTIONS.use.validate=function(p){const h=svUseHook(p);if(h)return h;return v0.call(this,p)};
+ ACTIONS.use.complete=function(a){if(a.data&&a.data.k==='sv_crack'){const r=svCrack(O(a.data.id),O(a.data.tool));if(r.error){a.failed=true;a.result={message:r.error}}else{a.result={message:r.msg};logEvent('object',agentName(true)+' cracks open a coconut.',{})}return}
+   if(a.data&&a.data.k==='sv_eat'){const r=svEat(O(a.data.id));if(r.error){a.failed=true;a.result={message:r.error}}else{a.result={message:r.msg};logEvent('object',agentName(true)+' eats a coconut.',{})}return}return c0.call(this,a)};
+ const ac0=ACTIONS.attack.complete;ACTIONS.attack.complete=function(a){if(S.survival&&a.data&&a.data.obj&&O(a.data.obj).food==='coconut'){const r=svCrack(O(a.data.obj),a.data.w?O(a.data.w):null);a.result={message:r.error||r.msg};if(r.msg)logEvent('object',agentName(true)+' cracks open a coconut.',{});return}return ac0.call(this,a)}}
 /* boot */
 S=freshState();updateSeen();newRecording();resize();buildTerrainCanvas();populateSelects();bindUI();
 logEvent('system','Island ready. Version '+VERSION+'. Time speed 1× (real time). The agent stands beside the boat with a blank journal and a pencil.',{version:VERSION,speed:1});
