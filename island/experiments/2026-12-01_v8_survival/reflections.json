@@ -1,0 +1,1596 @@
+[
+ {
+  "person": "Woman",
+  "reflections": [
+   {
+    "n": 1,
+    "simTime": 9,
+    "wall": "2026-12-01T04:08:55.985Z",
+    "text": "I am standing naked on sand with a journal and a pencil and no idea how I got here. That is unsettling. The boat is the nearest thing, so I will look at it before I go anywhere."
+   },
+   {
+    "n": 2,
+    "simTime": 22.5,
+    "wall": "2026-12-01T04:09:09.504Z",
+    "text": "The boat is sound and there's an oar, so leaving is possible, but I don't know what's out there. I'm naked and I have no idea who I am. A cabin to the north might have clothes or some clue. I'll go there."
+   },
+   {
+    "n": 3,
+    "simTime": 55,
+    "wall": "2026-12-01T04:09:41.950Z",
+    "text": "Grass underfoot now, and a fire pit off to the side. The cabin is still ahead. I'll keep going."
+   },
+   {
+    "n": 4,
+    "simTime": 73.1,
+    "wall": "2026-12-01T04:10:00.064Z",
+    "text": "There's a person far off to the northeast, too far to make out. I'll get to the cabin first — clothes, or something that tells me why I'm here — then decide whether to call out."
+   },
+   {
+    "n": 5,
+    "simTime": 97,
+    "wall": "2026-12-01T04:10:23.952Z",
+    "text": "Almost at the door. There's a chest beside it and a mirror off in the trees. The person is still a long way off. I'll finish the walk and then look at the door."
+   },
+   {
+    "n": 6,
+    "simTime": 100.6,
+    "wall": "2026-12-01T04:10:27.516Z",
+    "text": "The door is right here, closed, with a latch. I'll open it and see what's inside before I worry about the person still walking somewhere northeast."
+   },
+   {
+    "n": 7,
+    "simTime": 107.4,
+    "wall": "2026-12-01T04:10:34.318Z",
+    "text": "The door is open. I can see a bare bed, an empty fireplace, and a table with a lantern. No clothes in sight from here. I'll go in and look properly."
+   },
+   {
+    "n": 8,
+    "simTime": 110.6,
+    "wall": "2026-12-01T04:10:37.582Z",
+    "text": "Almost inside. The person isn't in sight from this angle. I'll finish walking to the table."
+   },
+   {
+    "n": 9,
+    "simTime": 119.3,
+    "wall": "2026-12-01T04:10:46.269Z",
+    "text": "Nothing here that looks like clothes or a note. The lantern is the only thing on the table. I'll look at it, then check the bed."
+   },
+   {
+    "n": 10,
+    "simTime": 129,
+    "wall": "2026-12-01T04:10:55.933Z",
+    "text": "Just a lantern. The bed looks bare, and the hearth is empty. The chest outside is the only thing that might actually have something in it — clothes, if I'm lucky. I'll go open it."
+   },
+   {
+    "n": 11,
+    "simTime": 136.8,
+    "wall": "2026-12-01T04:11:03.749Z",
+    "text": "The person is closer than before, still walking, still too far to see clearly. The chest is only a few more steps. I'll keep going."
+   },
+   {
+    "n": 12,
+    "simTime": 146.4,
+    "wall": "2026-12-01T04:11:13.316Z",
+    "text": "The chest is right here, closed. If anything on this island was left for me, it might be in there. I'll open it."
+   },
+   {
+    "n": 13,
+    "simTime": 161.2,
+    "wall": "2026-12-01T04:11:28.146Z",
+    "text": "Gold. Thousands of coins, and not a scrap of cloth. It doesn't tell me who I am, and it's too heavy to matter out here. There's a mirror in the trees to the northeast — if I can't remember my face, I can at least see it. I'll go look."
+   },
+   {
+    "n": 14,
+    "simTime": 168.3,
+    "wall": "2026-12-01T04:11:35.278Z",
+    "text": "The person is still out there, walking, a bit closer. I don't want to call out while I'm like this, not yet. The mirror first."
+   },
+   {
+    "n": 15,
+    "simTime": 202,
+    "wall": "2026-12-01T04:12:08.979Z",
+    "text": "Almost there. The trees opened toward the beach on my left, and the mirror is just ahead against a trunk. The other person isn't in sight from here. I'll finish the walk."
+   },
+   {
+    "n": 16,
+    "simTime": 204.5,
+    "wall": "2026-12-01T04:12:11.477Z",
+    "text": "I'm here. The glass is clean. I want to see the face I'm wearing, even if I don't remember it."
+   },
+   {
+    "n": 17,
+    "simTime": 213.3,
+    "wall": "2026-12-01T04:12:20.297Z",
+    "text": "It only told me the glass is clean. I need to actually look into it — see the face, the body, whether any of it is familiar."
+   },
+   {
+    "n": 18,
+    "simTime": 226,
+    "wall": "2026-12-01T04:12:32.943Z",
+    "text": "The glass doesn't give me a face. Whatever I look like, the island won't show it back to me. Someone else is out here, though, and they've been moving. I'll call out before they get farther away."
+   },
+   {
+    "n": 19,
+    "simTime": 243.5,
+    "wall": "2026-12-01T04:12:50.430Z",
+    "text": "No answer. Either they didn't hear me, or they don't want to. The wheelbarrow is close, and I still haven't found anything to wear. I'll look at it before I go farther."
+   },
+   {
+    "n": 20,
+    "simTime": 250,
+    "wall": "2026-12-01T04:12:56.974Z",
+    "text": "They're shouting. I can't make out the words from here, but they heard me, or they're calling on their own. The wheelbarrow can wait. I'm going toward them."
+   },
+   {
+    "n": 21,
+    "simTime": 260.6,
+    "wall": "2026-12-01T04:13:07.543Z",
+    "text": "He's naked too, and he doesn't know me. He asked for a moment, so I won't close the distance. I'll answer from here."
+   },
+   {
+    "n": 22,
+    "simTime": 275.8,
+    "wall": "2026-12-01T04:13:22.766Z",
+    "text": "He's heading for the chest and asking my name. I don't have one. My answer is already going out — no clothes, gold in the chest, I don't know who I am. I'll let that finish before I say more."
+   },
+   {
+    "n": 23,
+    "simTime": 289.8,
+    "wall": "2026-12-01T04:13:36.727Z",
+    "text": "He wants a name and a minute at the chest. I don't have a name to give him. I'll tell him that and stay where I am so I'm not walking up on him while he's looking."
+   },
+   {
+    "n": 24,
+    "simTime": 292.1,
+    "wall": "2026-12-01T04:13:39.043Z",
+    "text": "He's still heading for the chest. My answer is already going out — no name, chest is only coins, I'll stay back. I'll let it finish."
+   },
+   {
+    "n": 25,
+    "simTime": 294.7,
+    "wall": "2026-12-01T04:13:41.695Z",
+    "text": "He's still coming toward the chest. My answer is already going out — no name, only coins, I'll stay back. I'll let it finish."
+   },
+   {
+    "n": 26,
+    "simTime": 296.4,
+    "wall": "2026-12-01T04:13:43.358Z",
+    "text": "He's still coming toward the chest, and my answer isn't finished. I'll let it go out — no name, only coins, I'll stay back."
+   },
+   {
+    "n": 27,
+    "simTime": 305.9,
+    "wall": "2026-12-01T04:13:52.843Z",
+    "text": "The last of it is still going out. He's heading for the chest, as he said. I'll stay where I am until he answers."
+   },
+   {
+    "n": 28,
+    "simTime": 314.9,
+    "wall": "2026-12-01T04:14:01.844Z",
+    "text": "He asked for a minute, and I said I'd stay back. While I wait I should write down what little I know, before it slips the way everything else has."
+   },
+   {
+    "n": 29,
+    "simTime": 352.5,
+    "wall": "2026-12-01T04:14:39.493Z",
+    "text": "He's shouting again, and I can't make out the words while I'm bent over the page. The journal can wait. I want to hear him."
+   },
+   {
+    "n": 30,
+    "simTime": 356,
+    "wall": "2026-12-01T04:14:42.879Z",
+    "text": "I stopped to listen, and there's nothing. He's still shouting, though — maybe the words haven't reached me yet. I'll wait."
+   },
+   {
+    "n": 31,
+    "simTime": 371.1,
+    "wall": "2026-12-01T04:14:58.071Z",
+    "text": "He's being careful, which helps. The cabin had nothing to cover with — I already looked. I never opened the crate by the boat, though. I'll tell him that and go check it."
+   },
+   {
+    "n": 32,
+    "simTime": 392.1,
+    "wall": "2026-12-01T04:15:19.021Z",
+    "text": "The rest of that still has to reach him — cabin's bare, I'll check the crate, meet later but stay apart. I'll let it finish, then go to the boat."
+   },
+   {
+    "n": 33,
+    "simTime": 404.3,
+    "wall": "2026-12-01T04:15:31.305Z",
+    "text": "He has the cabin. I said I'd check the crate by the boat, and I meant it. That's the one thing I walked past and never opened."
+   },
+   {
+    "n": 34,
+    "simTime": 437.1,
+    "wall": "2026-12-01T04:16:04.089Z",
+    "text": "Still on the way to the boat. The fire pit is only ashes, nothing to wear. I'll keep going and open that crate."
+   },
+   {
+    "n": 35,
+    "simTime": 469.4,
+    "wall": "2026-12-01T04:16:36.287Z",
+    "text": "The crate isn't beside the boat at all — it's east, past the table, toward the stream. That's the thing I told him I'd open. I'll turn and go to it."
+   },
+   {
+    "n": 36,
+    "simTime": 501.7,
+    "wall": "2026-12-01T04:17:08.684Z",
+    "text": "There's a coil of rope on the sand, and the crate is just ahead. Rope won't cover me. I'll keep going and open the lid."
+   },
+   {
+    "n": 37,
+    "simTime": 514.1,
+    "wall": "2026-12-01T04:17:21.015Z",
+    "text": "He's coming to the same crate, and I'm closer. I should tell him before we both end up on the same stretch of sand."
+   },
+   {
+    "n": 38,
+    "simTime": 528.8,
+    "wall": "2026-12-01T04:17:35.750Z",
+    "text": "He heard me, or he will. The crate is close enough now. I'll open it and tell him what is in it before he walks all the way down here."
+   },
+   {
+    "n": 39,
+    "simTime": 535.6,
+    "wall": "2026-12-01T04:17:42.533Z",
+    "text": "Almost there. He's still coming, but I'm closer. I'll open the lid and call out whatever is inside."
+   },
+   {
+    "n": 40,
+    "simTime": 541.8,
+    "wall": "2026-12-01T04:17:48.731Z",
+    "text": "A few more steps and I can reach the lid. I'll open it as soon as I'm there."
+   },
+   {
+    "n": 41,
+    "simTime": 543.5,
+    "wall": "2026-12-01T04:17:50.448Z",
+    "text": "I'm at the lid. I'll open it and see whether there's anything we can actually wear."
+   },
+   {
+    "n": 42,
+    "simTime": 550.5,
+    "wall": "2026-12-01T04:17:57.417Z",
+    "text": "Only a dented cup. No clothes. I said I'd call out what I found, so I'll tell him before I do anything else with it."
+   },
+   {
+    "n": 43,
+    "simTime": 568.8,
+    "wall": "2026-12-01T04:18:15.764Z",
+    "text": "A cup is better than nothing. I'm thirsty, and the stream is close. I'll take it and drink before I decide anything else."
+   },
+   {
+    "n": 44,
+    "simTime": 574.8,
+    "wall": "2026-12-01T04:18:21.715Z",
+    "text": "The cup is in my hand. The stream is close, and my mouth is dry. I'll drink before I think about the tower or the man again."
+   },
+   {
+    "n": 45,
+    "simTime": 592.5,
+    "wall": "2026-12-01T04:18:39.511Z",
+    "text": "The stream is right here and my mouth is dry. I'll drink before I try to catch whatever he's shouting."
+   },
+   {
+    "n": 46,
+    "simTime": 597,
+    "wall": "2026-12-01T04:18:43.934Z",
+    "text": "He'll keep his distance and look by the cabin and the tower. Fine. The stream is a few steps away and I'm thirsty — I'll drink first, then answer."
+   },
+   {
+    "n": 47,
+    "simTime": 608.8,
+    "wall": "2026-12-01T04:18:55.715Z",
+    "text": "I'm standing in it. Cold over the rocks. I'll drink before I answer him."
+   },
+   {
+    "n": 48,
+    "simTime": 626.2,
+    "wall": "2026-12-01T04:19:13.149Z",
+    "text": "The water helped. I'm still hungry, and the forest is close. I'll fill the cup first so I have something to carry, then look for something to eat."
+   },
+   {
+    "n": 49,
+    "simTime": 628.6,
+    "wall": "2026-12-01T04:19:15.512Z",
+    "text": "The cup is almost full. I'll wait the last second and then head for the trees."
+   },
+   {
+    "n": 50,
+    "simTime": 633,
+    "wall": "2026-12-01T04:19:19.945Z",
+    "text": "The cup stays empty. No matter — I already drank. I'm hungry, and the trees are close. I'll look there for something I can eat."
+   },
+   {
+    "n": 51,
+    "simTime": 654.8,
+    "wall": "2026-12-01T04:19:41.747Z",
+    "text": "The trees are right here and I'm hungry. I'll step in and look for something I can eat — berries, fruit, anything."
+   },
+   {
+    "n": 52,
+    "simTime": 661.3,
+    "wall": "2026-12-01T04:19:48.276Z",
+    "text": "South is the beach again. The trees are just northeast. I'll turn in and look under them for something I can eat."
+   },
+   {
+    "n": 53,
+    "simTime": 684.9,
+    "wall": "2026-12-01T04:20:11.858Z",
+    "text": "Still nothing to eat out here on the grass. The trees are a short walk southwest. I'll go in and look properly this time."
+   },
+   {
+    "n": 54,
+    "simTime": 699.9,
+    "wall": "2026-12-01T04:20:26.844Z",
+    "text": "The forest is only a few steps north. I'll go in and look under the trees for anything I can eat."
+   },
+   {
+    "n": 55,
+    "simTime": 707.6,
+    "wall": "2026-12-01T04:20:34.542Z",
+    "text": "The trees are just to the southeast, not north. I'll turn in and look for anything I can eat."
+   },
+   {
+    "n": 56,
+    "simTime": 716.8,
+    "wall": "2026-12-01T04:20:43.774Z",
+    "text": "The trees are just west of me. I'll go in and look for anything I can eat."
+   },
+   {
+    "n": 57,
+    "simTime": 728.7,
+    "wall": "2026-12-01T04:20:55.641Z",
+    "text": "I keep circling the edge and finding nothing. I'll go into the trees this time and look for anything I can eat."
+   },
+   {
+    "n": 58,
+    "simTime": 750.4,
+    "wall": "2026-12-01T04:21:17.308Z",
+    "text": "I'm standing in the stream again and still hungry. The trees are just west. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 59,
+    "simTime": 764.3,
+    "wall": "2026-12-01T04:21:31.306Z",
+    "text": "The trees are only a few steps northeast. I'll go in and look for anything I can eat."
+   },
+   {
+    "n": 60,
+    "simTime": 771.7,
+    "wall": "2026-12-01T04:21:38.576Z",
+    "text": "The trees are just behind me, a few steps south. I'll turn in and look for anything I can eat."
+   },
+   {
+    "n": 61,
+    "simTime": 783.8,
+    "wall": "2026-12-01T04:21:50.758Z",
+    "text": "I keep stopping just short of the trees. I'll go in this time and look for anything I can eat."
+   },
+   {
+    "n": 62,
+    "simTime": 810.7,
+    "wall": "2026-12-01T04:22:17.690Z",
+    "text": "The trees are south of me again. I'll walk into them and look for something I can eat instead of circling the edge."
+   },
+   {
+    "n": 63,
+    "simTime": 826.4,
+    "wall": "2026-12-01T04:22:33.372Z",
+    "text": "Nineteen feet north and I'll be under the trees. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 64,
+    "simTime": 841.5,
+    "wall": "2026-12-01T04:22:48.405Z",
+    "text": "Twenty-three feet south and I'll be in the trees. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 65,
+    "simTime": 853.6,
+    "wall": "2026-12-01T04:23:00.536Z",
+    "text": "Nineteen feet north and I'll be under the trees. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 66,
+    "simTime": 869.8,
+    "wall": "2026-12-01T04:23:16.719Z",
+    "text": "I keep walking past the trees. I'll stop at a point just inside them and look for something I can eat."
+   },
+   {
+    "n": 67,
+    "simTime": 879.4,
+    "wall": "2026-12-01T04:23:26.354Z",
+    "text": "The trees are only eight feet northwest. I'll step in and look for anything I can eat."
+   },
+   {
+    "n": 68,
+    "simTime": 882.1,
+    "wall": "2026-12-01T04:23:29.023Z",
+    "text": "Five feet northwest and I'll be in the trees. I'll step in and look for something I can eat."
+   },
+   {
+    "n": 69,
+    "simTime": 886.3,
+    "wall": "2026-12-01T04:23:33.252Z",
+    "text": "Something solid is right in front of me — a tree, probably. I'll step around it and get into the woods."
+   },
+   {
+    "n": 70,
+    "simTime": 892.2,
+    "wall": "2026-12-01T04:23:39.168Z",
+    "text": "The trees are thirteen feet south. I'll walk in and look for something I can eat."
+   },
+   {
+    "n": 71,
+    "simTime": 903,
+    "wall": "2026-12-01T04:23:50.000Z",
+    "text": "Eighteen feet north and I'll be in the trees. I'll stop there and look for something I can eat."
+   },
+   {
+    "n": 72,
+    "simTime": 911,
+    "wall": "2026-12-01T04:23:57.953Z",
+    "text": "Seven feet southwest and I'll be in the trees. I'll step in and look for something I can eat."
+   },
+   {
+    "n": 73,
+    "simTime": 920.9,
+    "wall": "2026-12-01T04:24:07.900Z",
+    "text": "Thirteen feet northeast and I'll be in the trees. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 74,
+    "simTime": 934.8,
+    "wall": "2026-12-01T04:24:21.750Z",
+    "text": "Seventeen feet southwest and I'll be in the trees. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 75,
+    "simTime": 949.3,
+    "wall": "2026-12-01T04:24:36.269Z",
+    "text": "Eighteen feet northeast and I'll be in the trees. I'll go past the edge and look for something I can eat."
+   },
+   {
+    "n": 76,
+    "simTime": 961.3,
+    "wall": "2026-12-01T04:24:48.266Z",
+    "text": "Fourteen feet southwest and I'll be in the trees. I'll go past the edge and look for something I can eat."
+   },
+   {
+    "n": 77,
+    "simTime": 975,
+    "wall": "2026-12-01T04:25:01.967Z",
+    "text": "Twenty-two feet northeast and I'll be in the trees. I'll go past the edge and look for something I can eat."
+   },
+   {
+    "n": 78,
+    "simTime": 984.7,
+    "wall": "2026-12-01T04:25:11.665Z",
+    "text": "The trees are eleven feet west, and I'm walking the wrong way. I'll turn and go in to look for something I can eat."
+   },
+   {
+    "n": 79,
+    "simTime": 991.4,
+    "wall": "2026-12-01T04:25:18.367Z",
+    "text": "The trees are seven feet southeast, and I'm walking away from them. I'll turn and go in to look for something I can eat."
+   },
+   {
+    "n": 80,
+    "simTime": 1001.1,
+    "wall": "2026-12-01T04:25:28.046Z",
+    "text": "Nineteen feet north and I'll be in the trees. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 81,
+    "simTime": 1011.3,
+    "wall": "2026-12-01T04:25:38.266Z",
+    "text": "The trees are seventeen feet southwest, and I'm walking away from them. I'll turn and go in to look for something I can eat."
+   },
+   {
+    "n": 82,
+    "simTime": 1024.2,
+    "wall": "2026-12-01T04:25:51.129Z",
+    "text": "Twenty-three feet east and I'll be in the trees. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 83,
+    "simTime": 1048,
+    "wall": "2026-12-01T04:26:14.912Z",
+    "text": "Twenty-nine feet west and I'll be in the trees. The man is close, but I'll keep going and look for something I can eat."
+   },
+   {
+    "n": 84,
+    "simTime": 1056.1,
+    "wall": "2026-12-01T04:26:23.076Z",
+    "text": "He's giving me space and asking if I'm okay. I'll answer, then keep going into the trees for food."
+   },
+   {
+    "n": 85,
+    "simTime": 1064.8,
+    "wall": "2026-12-01T04:26:31.745Z",
+    "text": "He's moving off. The trees are eight feet northwest. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 86,
+    "simTime": 1077.1,
+    "wall": "2026-12-01T04:26:44.065Z",
+    "text": "Six feet northwest and I'll be in the trees. I'll step in and look for something I can eat."
+   },
+   {
+    "n": 87,
+    "simTime": 1081.2,
+    "wall": "2026-12-01T04:26:48.179Z",
+    "text": "The trees are six feet north. I'll turn and go in to look for something I can eat."
+   },
+   {
+    "n": 88,
+    "simTime": 1085,
+    "wall": "2026-12-01T04:26:51.946Z",
+    "text": "I'm on forest floor. I'll stop and look for anything I can eat."
+   },
+   {
+    "n": 89,
+    "simTime": 1092.2,
+    "wall": "2026-12-01T04:26:59.202Z",
+    "text": "Fourteen feet south and I'll be in the trees. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 90,
+    "simTime": 1098.5,
+    "wall": "2026-12-01T04:27:05.444Z",
+    "text": "The trees are six feet northeast, and I'm walking away from them. I'll turn and go in to look for something I can eat."
+   },
+   {
+    "n": 91,
+    "simTime": 1103.4,
+    "wall": "2026-12-01T04:27:10.410Z",
+    "text": "Six feet north and I'll be in the trees. I'll step in and look for something I can eat."
+   },
+   {
+    "n": 92,
+    "simTime": 1108.4,
+    "wall": "2026-12-01T04:27:15.392Z",
+    "text": "Something solid is straight north — a trunk, probably. I'll step west around it and get into the trees."
+   },
+   {
+    "n": 93,
+    "simTime": 1115.9,
+    "wall": "2026-12-01T04:27:22.908Z",
+    "text": "Fourteen feet northeast and I'll be in the trees. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 94,
+    "simTime": 1134.1,
+    "wall": "2026-12-01T04:27:41.108Z",
+    "text": "The trees keep turning me aside. The driftwood table is west — I'll check it for anything I can eat before I circle the woods again."
+   },
+   {
+    "n": 95,
+    "simTime": 1150.5,
+    "wall": "2026-12-01T04:27:57.493Z",
+    "text": "Almost at the table. I'll let the walk finish and see if anything was left on it."
+   },
+   {
+    "n": 96,
+    "simTime": 1162.1,
+    "wall": "2026-12-01T04:28:09.024Z",
+    "text": "There's a sheet of paper on the table. I'll read it before I keep looking for food."
+   },
+   {
+    "n": 97,
+    "simTime": 1165.4,
+    "wall": "2026-12-01T04:28:12.393Z",
+    "text": "Blank paper. I'm still hungry. The trees are closer now, southwest. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 98,
+    "simTime": 1187.6,
+    "wall": "2026-12-01T04:28:34.526Z",
+    "text": "I'm on the beach again. The trees are twenty-seven feet northeast. I'll go in and look for something I can eat."
+   },
+   {
+    "n": 99,
+    "simTime": 1192.8,
+    "wall": "2026-12-01T04:28:39.741Z",
+    "text": "The trees are fifteen feet north, and this path is taking me past them. I'll turn and go in to look for something I can eat."
+   },
+   {
+    "n": 100,
+    "simTime": 1215.7,
+    "wall": "2026-12-01T04:29:02.670Z",
+    "text": "It's dark now, and I'm still hungry. The trees are thirty-one feet south. I'll go in and feel around for something I can eat."
+   },
+   {
+    "n": 101,
+    "simTime": 1232.1,
+    "wall": "2026-12-01T04:29:19.026Z",
+    "text": "The trees are nineteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 102,
+    "simTime": 1245.4,
+    "wall": "2026-12-01T04:29:32.390Z",
+    "text": "The trees are twenty-one feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 103,
+    "simTime": 1258,
+    "wall": "2026-12-01T04:29:45.022Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 104,
+    "simTime": 1269.1,
+    "wall": "2026-12-01T04:29:55.972Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 105,
+    "simTime": 1289,
+    "wall": "2026-12-01T04:30:15.937Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 106,
+    "simTime": 1300.1,
+    "wall": "2026-12-01T04:30:27.034Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 107,
+    "simTime": 1311.5,
+    "wall": "2026-12-01T04:30:38.454Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 108,
+    "simTime": 1322.7,
+    "wall": "2026-12-01T04:30:49.687Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 109,
+    "simTime": 1334,
+    "wall": "2026-12-01T04:31:00.985Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 110,
+    "simTime": 1345.3,
+    "wall": "2026-12-01T04:31:12.285Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 111,
+    "simTime": 1359.7,
+    "wall": "2026-12-01T04:31:26.700Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 112,
+    "simTime": 1371,
+    "wall": "2026-12-01T04:31:37.931Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 113,
+    "simTime": 1382.3,
+    "wall": "2026-12-01T04:31:49.302Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 114,
+    "simTime": 1393.3,
+    "wall": "2026-12-01T04:32:00.314Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 115,
+    "simTime": 1404.6,
+    "wall": "2026-12-01T04:32:11.483Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 116,
+    "simTime": 1415.5,
+    "wall": "2026-12-01T04:32:22.430Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 117,
+    "simTime": 1432.4,
+    "wall": "2026-12-01T04:32:39.332Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 118,
+    "simTime": 1443.4,
+    "wall": "2026-12-01T04:32:50.386Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 119,
+    "simTime": 1454.3,
+    "wall": "2026-12-01T04:33:01.297Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 120,
+    "simTime": 1465.6,
+    "wall": "2026-12-01T04:33:12.519Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 121,
+    "simTime": 1476.7,
+    "wall": "2026-12-01T04:33:23.664Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 122,
+    "simTime": 1488,
+    "wall": "2026-12-01T04:33:34.994Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 123,
+    "simTime": 1506.3,
+    "wall": "2026-12-01T04:33:53.263Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 124,
+    "simTime": 1517.2,
+    "wall": "2026-12-01T04:34:04.125Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 125,
+    "simTime": 1528.3,
+    "wall": "2026-12-01T04:34:15.295Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 126,
+    "simTime": 1539.9,
+    "wall": "2026-12-01T04:34:26.843Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 127,
+    "simTime": 1550.6,
+    "wall": "2026-12-01T04:34:37.560Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 128,
+    "simTime": 1561.7,
+    "wall": "2026-12-01T04:34:48.658Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 129,
+    "simTime": 1582.3,
+    "wall": "2026-12-01T04:35:09.177Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 130,
+    "simTime": 1593.2,
+    "wall": "2026-12-01T04:35:20.125Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 131,
+    "simTime": 1604.5,
+    "wall": "2026-12-01T04:35:31.457Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 132,
+    "simTime": 1615.5,
+    "wall": "2026-12-01T04:35:42.438Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 133,
+    "simTime": 1626.6,
+    "wall": "2026-12-01T04:35:53.606Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 134,
+    "simTime": 1638.3,
+    "wall": "2026-12-01T04:36:05.206Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 135,
+    "simTime": 1657.4,
+    "wall": "2026-12-01T04:36:24.340Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 136,
+    "simTime": 1669.5,
+    "wall": "2026-12-01T04:36:36.472Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 137,
+    "simTime": 1680.6,
+    "wall": "2026-12-01T04:36:47.552Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 138,
+    "simTime": 1691.6,
+    "wall": "2026-12-01T04:36:58.557Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 139,
+    "simTime": 1702.6,
+    "wall": "2026-12-01T04:37:09.524Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 140,
+    "simTime": 1713.4,
+    "wall": "2026-12-01T04:37:20.321Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 141,
+    "simTime": 1736.1,
+    "wall": "2026-12-01T04:37:43.100Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 142,
+    "simTime": 1747,
+    "wall": "2026-12-01T04:37:53.970Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 143,
+    "simTime": 1757.7,
+    "wall": "2026-12-01T04:38:04.619Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 144,
+    "simTime": 1769.2,
+    "wall": "2026-12-01T04:38:16.104Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 145,
+    "simTime": 1780.3,
+    "wall": "2026-12-01T04:38:27.219Z",
+    "text": "The trees are fifteen feet north. It's dark, but I'll go in and look for something I can eat."
+   },
+   {
+    "n": 146,
+    "simTime": 1793,
+    "wall": "2026-12-01T04:38:39.982Z",
+    "text": "The trees are sixteen feet south. It's dark, but I'll go in and look for something I can eat."
+   }
+  ]
+ },
+ {
+  "person": "Man",
+  "reflections": [
+   {
+    "n": 1,
+    "simTime": 3.6,
+    "wall": "2026-12-01T04:08:50.573Z",
+    "text": "I'm on a hilltop, naked and uneasy about not remembering anything. I’ve got a journal and pencil. I want a better sense of my surroundings before moving. The ladder tower and cabin draw my eye; also water sources nearby. I'll take a closer look around first."
+   },
+   {
+    "n": 2,
+    "simTime": 13.2,
+    "wall": "2026-12-01T04:09:00.190Z",
+    "text": "I feel exposed and unsettled. Water sounds grounding. I’ll head to the nearby stream first, maybe drink, splash off, and get my bearings before deciding about the cabin or ladder."
+   },
+   {
+    "n": 3,
+    "simTime": 46.8,
+    "wall": "2026-12-01T04:09:33.754Z",
+    "text": "Almost there. I want to kneel and drink, maybe splash my face and hands."
+   },
+   {
+    "n": 4,
+    "simTime": 65.2,
+    "wall": "2026-12-01T04:09:52.171Z",
+    "text": "I want to drink and steady myself, then splash my face and hands."
+   },
+   {
+    "n": 5,
+    "simTime": 77,
+    "wall": "2026-12-01T04:10:03.951Z",
+    "text": "I’ll finish drinking, then splash my face and hands. I’ve noticed a distant person—interesting, but I’ll stay quiet for the moment."
+   },
+   {
+    "n": 6,
+    "simTime": 86.3,
+    "wall": "2026-12-01T04:10:13.270Z",
+    "text": "I’m still rattled and very aware I’m naked. I want to rinse off and steady myself, then move toward cover to watch that person from the trees."
+   },
+   {
+    "n": 7,
+    "simTime": 97.4,
+    "wall": "2026-12-01T04:10:24.368Z",
+    "text": "I want some cover while I watch the person. The nearby forest to the west is close enough."
+   },
+   {
+    "n": 8,
+    "simTime": 113.9,
+    "wall": "2026-12-01T04:10:40.897Z",
+    "text": "In the trees now, I want to scan for that person and get the lay of the land from cover."
+   },
+   {
+    "n": 9,
+    "simTime": 123.9,
+    "wall": "2026-12-01T04:10:50.846Z",
+    "text": "I want to move closer to the cabin while staying alert, hoping to find clothing or shelter, and watch for that person."
+   },
+   {
+    "n": 10,
+    "simTime": 142.6,
+    "wall": "2026-12-01T04:11:09.532Z",
+    "text": "I want cover to observe the person before getting to the cabin."
+   },
+   {
+    "n": 11,
+    "simTime": 156,
+    "wall": "2026-12-01T04:11:22.913Z",
+    "text": "I want to scan for the person again and get a better sense of the area before moving closer to the cabin."
+   },
+   {
+    "n": 12,
+    "simTime": 163.7,
+    "wall": "2026-12-01T04:11:30.677Z",
+    "text": "I’ll approach the cabin quietly from the cover of the trees and listen before touching anything."
+   },
+   {
+    "n": 13,
+    "simTime": 172.6,
+    "wall": "2026-12-01T04:11:39.597Z",
+    "text": "I don’t want to walk into view naked. I’ll stop and stay in cover to observe first."
+   },
+   {
+    "n": 14,
+    "simTime": 179.6,
+    "wall": "2026-12-01T04:11:46.578Z",
+    "text": "I’ll stay in cover and watch the person to see their path and demeanor before deciding to approach or retreat."
+   },
+   {
+    "n": 15,
+    "simTime": 192.8,
+    "wall": "2026-12-01T04:11:59.770Z",
+    "text": "I want better cover before I keep watching the person."
+   },
+   {
+    "n": 16,
+    "simTime": 199.6,
+    "wall": "2026-12-01T04:12:06.565Z",
+    "text": "Stay in cover and shift for a better vantage on the cabin and chest—and to see if the person reappears."
+   },
+   {
+    "n": 17,
+    "simTime": 214.2,
+    "wall": "2026-12-01T04:12:21.147Z",
+    "text": "I’ll stay in cover and watch for movement near the cabin or that person before committing."
+   },
+   {
+    "n": 18,
+    "simTime": 239.6,
+    "wall": "2026-12-01T04:12:46.610Z",
+    "text": "She’s calling out. I want to make contact but set a boundary about being naked, and maybe get help with clothing."
+   },
+   {
+    "n": 19,
+    "simTime": 250.3,
+    "wall": "2026-12-01T04:12:57.244Z",
+    "text": "I’ll finish the shout and listen for her response."
+   },
+   {
+    "n": 20,
+    "simTime": 263.4,
+    "wall": "2026-12-01T04:13:10.361Z",
+    "text": "I want to coordinate and get a minute to find clothing at the chest."
+   },
+   {
+    "n": 21,
+    "simTime": 268.8,
+    "wall": "2026-12-01T04:13:15.758Z",
+    "text": "I’ll finish calling out, then head for the chest to look for clothing."
+   },
+   {
+    "n": 22,
+    "simTime": 276.9,
+    "wall": "2026-12-01T04:13:23.864Z",
+    "text": "I’ll make for the chest quickly but keep an eye on the person. Clothing first."
+   },
+   {
+    "n": 23,
+    "simTime": 289.8,
+    "wall": "2026-12-01T04:13:36.761Z",
+    "text": "She’s naked too and says no clothes in cabin or chest. I’ll keep going to verify and maybe grab the lantern, then suggest meeting with some cover."
+   },
+   {
+    "n": 24,
+    "simTime": 296.6,
+    "wall": "2026-12-01T04:13:43.528Z",
+    "text": "Keep going to the chest to verify and maybe grab the lantern, then talk with her from there."
+   },
+   {
+    "n": 25,
+    "simTime": 301.8,
+    "wall": "2026-12-01T04:13:48.743Z",
+    "text": "Keep going to the chest to verify contents and grab the lantern if it’s there, then coordinate with her."
+   },
+   {
+    "n": 26,
+    "simTime": 317,
+    "wall": "2026-12-01T04:14:03.973Z",
+    "text": "She’ll stay back. I’ll reach the chest, verify contents, then call out and coordinate meeting with some modesty—maybe around the cabin corner."
+   },
+   {
+    "n": 27,
+    "simTime": 322.5,
+    "wall": "2026-12-01T04:14:09.443Z",
+    "text": "I’ll confirm what’s in the open chest before anything else, then call out to coordinate meeting with some cover."
+   },
+   {
+    "n": 28,
+    "simTime": 327.4,
+    "wall": "2026-12-01T04:14:14.359Z",
+    "text": "I’ll finish inspecting the chest, then call out to coordinate meeting with some cover or to search the cabin together."
+   },
+   {
+    "n": 29,
+    "simTime": 336.4,
+    "wall": "2026-12-01T04:14:23.333Z",
+    "text": "Confirm contents and coordinate meeting with some modesty before approaching the cabin door to search for coverings."
+   },
+   {
+    "n": 30,
+    "simTime": 339.6,
+    "wall": "2026-12-01T04:14:26.574Z",
+    "text": "I’ll finish the shout, then head to the cabin door to look for anything useful to cover up."
+   },
+   {
+    "n": 31,
+    "simTime": 370.9,
+    "wall": "2026-12-01T04:14:57.871Z",
+    "text": "Head to the cabin door to search for anything usable for cover."
+   },
+   {
+    "n": 32,
+    "simTime": 387.1,
+    "wall": "2026-12-01T04:15:14.056Z",
+    "text": "Step into the cabin to search for anything usable as cover—check the table area first."
+   },
+   {
+    "n": 33,
+    "simTime": 401.2,
+    "wall": "2026-12-01T04:15:28.173Z",
+    "text": "Check the bed for any fabric I can use as a wrap—maybe the mattress ticking or blanket hidden underneath."
+   },
+   {
+    "n": 34,
+    "simTime": 404.5,
+    "wall": "2026-12-01T04:15:31.476Z",
+    "text": "Finish inspecting the bed to see if there’s any fabric to salvage."
+   },
+   {
+    "n": 35,
+    "simTime": 415.4,
+    "wall": "2026-12-01T04:15:42.386Z",
+    "text": "Grab the lantern in case it’s useful, then see if I can tear some mattress ticking for a wrap."
+   },
+   {
+    "n": 36,
+    "simTime": 429,
+    "wall": "2026-12-01T04:15:55.888Z",
+    "text": "Free my hands to try tearing the mattress ticking into a makeshift wrap."
+   },
+   {
+    "n": 37,
+    "simTime": 448.3,
+    "wall": "2026-12-01T04:16:15.221Z",
+    "text": "Free both hands to try tearing mattress fabric for a makeshift wrap."
+   },
+   {
+    "n": 38,
+    "simTime": 460.1,
+    "wall": "2026-12-01T04:16:27.106Z",
+    "text": "I’ll try to tear off some mattress ticking to make a simple wrap for modesty."
+   },
+   {
+    "n": 39,
+    "simTime": 478.1,
+    "wall": "2026-12-01T04:16:45.016Z",
+    "text": "Maybe there’s something on or under the table I can use—string, cloth, tools."
+   },
+   {
+    "n": 40,
+    "simTime": 494.7,
+    "wall": "2026-12-01T04:17:01.633Z",
+    "text": "I’ll let her know my plan and then head out to look for the beach crate."
+   },
+   {
+    "n": 41,
+    "simTime": 518.3,
+    "wall": "2026-12-01T04:17:25.251Z",
+    "text": "Head out and get bearings to find the beach and crate."
+   },
+   {
+    "n": 42,
+    "simTime": 532.8,
+    "wall": "2026-12-01T04:17:39.801Z",
+    "text": "Head south toward the beach to find the unopened crate she mentioned, keeping an eye out for the boat."
+   },
+   {
+    "n": 43,
+    "simTime": 536.1,
+    "wall": "2026-12-01T04:17:43.047Z",
+    "text": "She’s at the crate already. I’ll keep heading south toward the beach and listen for what she finds."
+   },
+   {
+    "n": 44,
+    "simTime": 545.2,
+    "wall": "2026-12-01T04:17:52.214Z",
+    "text": "She asked me to stay back. I’ll pause here by the cabin’s south side and listen for what she finds."
+   },
+   {
+    "n": 45,
+    "simTime": 561.4,
+    "wall": "2026-12-01T04:18:08.384Z",
+    "text": "I’ll stay put and listen for what she finds."
+   },
+   {
+    "n": 46,
+    "simTime": 574.4,
+    "wall": "2026-12-01T04:18:21.348Z",
+    "text": "Acknowledge her message and set expectations, then I can forage nearby."
+   },
+   {
+    "n": 47,
+    "simTime": 599.2,
+    "wall": "2026-12-01T04:18:46.145Z",
+    "text": "I’ll search nearby gear for anything usable as cover."
+   },
+   {
+    "n": 48,
+    "simTime": 602.6,
+    "wall": "2026-12-01T04:18:49.577Z",
+    "text": "Keep going to the wheelbarrow and check it for anything usable as cover or tools."
+   },
+   {
+    "n": 49,
+    "simTime": 625.1,
+    "wall": "2026-12-01T04:19:12.078Z",
+    "text": "Head to the rowboat to see if there’s any canvas, rope, or fabric I can use for cover."
+   },
+   {
+    "n": 50,
+    "simTime": 632.6,
+    "wall": "2026-12-01T04:19:19.577Z",
+    "text": "Keep going to the rowboat and check it for anything usable like canvas or rope."
+   },
+   {
+    "n": 51,
+    "simTime": 658.7,
+    "wall": "2026-12-01T04:19:45.660Z",
+    "text": "Keep going to the rowboat to check for canvas, rope, or anything usable for cover."
+   },
+   {
+    "n": 52,
+    "simTime": 662.1,
+    "wall": "2026-12-01T04:19:49.063Z",
+    "text": "Keep going to the rowboat and check it for anything usable."
+   },
+   {
+    "n": 53,
+    "simTime": 664.7,
+    "wall": "2026-12-01T04:19:51.614Z",
+    "text": "Keep going to the rowboat to check for anything usable like canvas or rope."
+   },
+   {
+    "n": 54,
+    "simTime": 689.2,
+    "wall": "2026-12-01T04:20:16.196Z",
+    "text": "Check the rowboat for any rope, canvas, or cloth I missed."
+   },
+   {
+    "n": 55,
+    "simTime": 702.3,
+    "wall": "2026-12-01T04:20:29.278Z",
+    "text": "Grab the oar as a useful tool and potential privacy aid, then I can search the driftwood table for anything usable."
+   },
+   {
+    "n": 56,
+    "simTime": 712.5,
+    "wall": "2026-12-01T04:20:39.461Z",
+    "text": "Grab the coconut for food and maybe use the shell—then I can look for leaves or rope."
+   },
+   {
+    "n": 57,
+    "simTime": 715.8,
+    "wall": "2026-12-01T04:20:42.758Z",
+    "text": "Get to the coconut, then I can use a stone to crack it and drink/eat for a bit."
+   },
+   {
+    "n": 58,
+    "simTime": 733.6,
+    "wall": "2026-12-01T04:21:00.527Z",
+    "text": "Set the oar down to free my hands so I can open the coconut."
+   },
+   {
+    "n": 59,
+    "simTime": 746.8,
+    "wall": "2026-12-01T04:21:13.741Z",
+    "text": "Grab the stone to use as a tool, then I can work on opening the coconut at a harder surface near the waterline."
+   },
+   {
+    "n": 60,
+    "simTime": 761.8,
+    "wall": "2026-12-01T04:21:28.740Z",
+    "text": "Get some water and food from the coconut without going closer to her."
+   },
+   {
+    "n": 61,
+    "simTime": 771.5,
+    "wall": "2026-12-01T04:21:38.373Z",
+    "text": "Try to open the coconut here by striking it with the stone."
+   },
+   {
+    "n": 62,
+    "simTime": 783.7,
+    "wall": "2026-12-01T04:21:50.659Z",
+    "text": "Drink the coconut water and eat some flesh to take the edge off thirst and hunger while keeping my distance from her."
+   },
+   {
+    "n": 63,
+    "simTime": 803.8,
+    "wall": "2026-12-01T04:22:10.737Z",
+    "text": "I’ll take the oar for utility and cover, then head back toward the cabin to keep distance and possibly rendezvous later."
+   },
+   {
+    "n": 64,
+    "simTime": 810.7,
+    "wall": "2026-12-01T04:22:17.707Z",
+    "text": "Set down the empty coconut shell so I can take the oar."
+   },
+   {
+    "n": 65,
+    "simTime": 818,
+    "wall": "2026-12-01T04:22:25.006Z",
+    "text": "Grab the oar, then I’ll head to the forest edge to look for large leaves or vines to make a cover."
+   },
+   {
+    "n": 66,
+    "simTime": 826.4,
+    "wall": "2026-12-01T04:22:33.340Z",
+    "text": "Head to the forest edge to look for large leaves or vines I can use for cover."
+   },
+   {
+    "n": 67,
+    "simTime": 858.3,
+    "wall": "2026-12-01T04:23:05.274Z",
+    "text": "Keep going to the forest edge and look for large leaves or vines to fashion a cover."
+   },
+   {
+    "n": 68,
+    "simTime": 868.9,
+    "wall": "2026-12-01T04:23:15.851Z",
+    "text": "Almost there—keep going into the forest edge to scout for big leaves or vines for cover."
+   },
+   {
+    "n": 69,
+    "simTime": 876.2,
+    "wall": "2026-12-01T04:23:23.151Z",
+    "text": "Scan the forest edge for large leaves, vines, or flexible bark I can use for cover."
+   },
+   {
+    "n": 70,
+    "simTime": 885.7,
+    "wall": "2026-12-01T04:23:32.715Z",
+    "text": "Look closely in the forest here for big leaves, vines, or bark I could use for cover."
+   },
+   {
+    "n": 71,
+    "simTime": 899.3,
+    "wall": "2026-12-01T04:23:46.304Z",
+    "text": "Free a hand so I can forage for leaves or vines to make a cover."
+   },
+   {
+    "n": 72,
+    "simTime": 911.7,
+    "wall": "2026-12-01T04:23:58.667Z",
+    "text": "I want something to cover myself. I’ll search the nearby undergrowth for large leaves and vines I can tie into a simple wrap."
+   },
+   {
+    "n": 73,
+    "simTime": 942.5,
+    "wall": "2026-12-01T04:24:29.486Z",
+    "text": "I want a makeshift cover. I’ll try to find fronds or flexible bark and make a quick leaf wrap with a vine belt."
+   },
+   {
+    "n": 74,
+    "simTime": 971.9,
+    "wall": "2026-12-01T04:24:58.865Z",
+    "text": "The leaf-wrap attempt didn’t yield an actual garment. I’ll take the oar again so I don’t lose a useful tool, then I can head to the stream to drink while keeping distance."
+   },
+   {
+    "n": 75,
+    "simTime": 979.7,
+    "wall": "2026-12-01T04:25:06.618Z",
+    "text": "I’m a little thirsty. I’ll head to the stream to drink, keeping an eye out and giving the woman space."
+   },
+   {
+    "n": 76,
+    "simTime": 985.5,
+    "wall": "2026-12-01T04:25:12.466Z",
+    "text": "Keep going to the stream and give her space."
+   },
+   {
+    "n": 77,
+    "simTime": 992.1,
+    "wall": "2026-12-01T04:25:19.031Z",
+    "text": "Keep going to the stream and give her space."
+   },
+   {
+    "n": 78,
+    "simTime": 1013.1,
+    "wall": "2026-12-01T04:25:40.016Z",
+    "text": "Keep going to the stream and give her space."
+   },
+   {
+    "n": 79,
+    "simTime": 1042.3,
+    "wall": "2026-12-01T04:26:09.296Z",
+    "text": "She’s close. I want to reassure her and give space, then I’ll move upstream to drink."
+   },
+   {
+    "n": 80,
+    "simTime": 1056.1,
+    "wall": "2026-12-01T04:26:23.079Z",
+    "text": "Head a bit upstream to give her more space before drinking."
+   },
+   {
+    "n": 81,
+    "simTime": 1066.4,
+    "wall": "2026-12-01T04:26:33.379Z",
+    "text": "Keep moving upstream to give her space, then I’ll drink."
+   },
+   {
+    "n": 82,
+    "simTime": 1081.5,
+    "wall": "2026-12-01T04:26:48.410Z",
+    "text": "Keep moving upstream to give her space, then I’ll drink."
+   },
+   {
+    "n": 83,
+    "simTime": 1092.9,
+    "wall": "2026-12-01T04:26:59.842Z",
+    "text": "I’ll get a drink first and keep my distance from her."
+   },
+   {
+    "n": 84,
+    "simTime": 1095.6,
+    "wall": "2026-12-01T04:27:02.512Z",
+    "text": "Keep going to the stream, then I’ll drink."
+   },
+   {
+    "n": 85,
+    "simTime": 1099.4,
+    "wall": "2026-12-01T04:27:06.393Z",
+    "text": "Almost there—then I’ll kneel and drink."
+   },
+   {
+    "n": 86,
+    "simTime": 1103.5,
+    "wall": "2026-12-01T04:27:10.510Z",
+    "text": "I’m thirsty and near the water. I’ll kneel and drink, keeping my back turned to her."
+   },
+   {
+    "n": 87,
+    "simTime": 1120.8,
+    "wall": "2026-12-01T04:27:27.777Z",
+    "text": "Curious about the tower platform—maybe there’s gear up there. I’ll head to the ladder, keeping distance from her."
+   },
+   {
+    "n": 88,
+    "simTime": 1151.1,
+    "wall": "2026-12-01T04:27:58.008Z",
+    "text": "Keep heading to the ladder; I want to see what’s on the platform."
+   },
+   {
+    "n": 89,
+    "simTime": 1185.7,
+    "wall": "2026-12-01T04:28:32.671Z",
+    "text": "That blue blanket could solve the clothing problem. I’ll go to it now."
+   },
+   {
+    "n": 90,
+    "simTime": 1195,
+    "wall": "2026-12-01T04:28:42.007Z",
+    "text": "Keep going to the blanket so I can pick it up and use it to cover myself."
+   },
+   {
+    "n": 91,
+    "simTime": 1215.7,
+    "wall": "2026-12-01T04:29:02.674Z",
+    "text": "First free a hand so I can grab the blanket and cover up."
+   },
+   {
+    "n": 92,
+    "simTime": 1222.4,
+    "wall": "2026-12-01T04:29:09.338Z",
+    "text": "Finally, something to cover up with. I’ll wrap the blanket around my waist like a sarong."
+   },
+   {
+    "n": 93,
+    "simTime": 1235.5,
+    "wall": "2026-12-01T04:29:22.423Z",
+    "text": "I’d like to keep the oar with me. Then I’ll head for the cabin to get the lantern before considering the tower."
+   },
+   {
+    "n": 94,
+    "simTime": 1242.5,
+    "wall": "2026-12-01T04:29:29.372Z",
+    "text": "Get light for the night. I’ll go to the cabin to retrieve the lantern."
+   },
+   {
+    "n": 95,
+    "simTime": 1274.4,
+    "wall": "2026-12-01T04:30:01.355Z",
+    "text": "Keep heading to the cabin to get the lantern; I’ll stay quiet and focused."
+   },
+   {
+    "n": 96,
+    "simTime": 1305.9,
+    "wall": "2026-12-01T04:30:32.835Z",
+    "text": "Keep going to the cabin to get the lantern."
+   },
+   {
+    "n": 97,
+    "simTime": 1335.6,
+    "wall": "2026-12-01T04:31:02.532Z",
+    "text": "Keep going to the cabin door to get the lantern."
+   },
+   {
+    "n": 98,
+    "simTime": 1366.9,
+    "wall": "2026-12-01T04:31:33.898Z",
+    "text": "Almost at the cabin—keep going, then I’ll get the lantern."
+   },
+   {
+    "n": 99,
+    "simTime": 1382.6,
+    "wall": "2026-12-01T04:31:49.501Z",
+    "text": "Head inside to the table and get the lantern."
+   },
+   {
+    "n": 100,
+    "simTime": 1396.4,
+    "wall": "2026-12-01T04:32:03.319Z",
+    "text": "Free a hand so I can take the lantern."
+   },
+   {
+    "n": 101,
+    "simTime": 1404.9,
+    "wall": "2026-12-01T04:32:11.845Z",
+    "text": "I’ll free up a hand by setting the pencil on the table, then take the lantern."
+   },
+   {
+    "n": 102,
+    "simTime": 1410.9,
+    "wall": "2026-12-01T04:32:17.902Z",
+    "text": "Grab the lantern so I have light, then I can think about lighting it."
+   },
+   {
+    "n": 103,
+    "simTime": 1430,
+    "wall": "2026-12-01T04:32:36.966Z",
+    "text": "Check whether the lantern has fuel and a wick, and how to light it."
+   },
+   {
+    "n": 104,
+    "simTime": 1440.8,
+    "wall": "2026-12-01T04:32:47.729Z",
+    "text": "Maybe there are matches or tinder near the hearth."
+   },
+   {
+    "n": 105,
+    "simTime": 1450.9,
+    "wall": "2026-12-01T04:32:57.899Z",
+    "text": "I’ll get a closer look at the fireplace for any way to light the lantern or make a fire."
+   },
+   {
+    "n": 106,
+    "simTime": 1469.3,
+    "wall": "2026-12-01T04:33:16.213Z",
+    "text": "Check the fireplace up close for any tinder, matches, or clues."
+   },
+   {
+    "n": 107,
+    "simTime": 1483.5,
+    "wall": "2026-12-01T04:33:30.464Z",
+    "text": "I want to check the tower platform for supplies. I’ll free my hands to climb by leaving the oar here."
+   },
+   {
+    "n": 108,
+    "simTime": 1503.8,
+    "wall": "2026-12-01T04:33:50.763Z",
+    "text": "I’ll head to the ladder now and check the platform. I can sort out the lantern when I get there."
+   },
+   {
+    "n": 109,
+    "simTime": 1508.3,
+    "wall": "2026-12-01T04:33:55.297Z",
+    "text": "That ship horn—tempting to look, but the ladder platform might give me a better view anyway. Keep going."
+   },
+   {
+    "n": 110,
+    "simTime": 1539.4,
+    "wall": "2026-12-01T04:34:26.394Z",
+    "text": "Keep heading to the ladder. At the base, I’ll set the lantern down and climb with both hands."
+   },
+   {
+    "n": 111,
+    "simTime": 1582.3,
+    "wall": "2026-12-01T04:35:09.178Z",
+    "text": "Keep going to the ladder base, then I’ll set the lantern down and climb."
+   },
+   {
+    "n": 112,
+    "simTime": 1612.8,
+    "wall": "2026-12-01T04:35:39.742Z",
+    "text": "Almost there. Keep going to the ladder, then I’ll set the lantern down and climb."
+   },
+   {
+    "n": 113,
+    "simTime": 1638,
+    "wall": "2026-12-01T04:36:04.957Z",
+    "text": "Set the lantern down so I can climb with both hands and see if the platform has anything useful—or a better view of the ship."
+   },
+   {
+    "n": 114,
+    "simTime": 1669.6,
+    "wall": "2026-12-01T04:36:36.602Z",
+    "text": "I want to get up that tower for a better view and maybe a way to signal the ship. Climbing with a blanket around me seems risky—I’ll take it off and leave it here, then climb."
+   },
+   {
+    "n": 115,
+    "simTime": 1678.9,
+    "wall": "2026-12-01T04:36:45.773Z",
+    "text": "Set the blanket down so I can climb with both hands and get a look from the platform."
+   },
+   {
+    "n": 116,
+    "simTime": 1685.4,
+    "wall": "2026-12-01T04:36:52.369Z",
+    "text": "I want that higher view and maybe a signal on the platform. I’ll climb now."
+   },
+   {
+    "n": 117,
+    "simTime": 1737.3,
+    "wall": "2026-12-01T04:37:44.236Z",
+    "text": "Cold wind on my skin, but the view will be worth it. Keep climbing."
+   },
+   {
+    "n": 118,
+    "simTime": 1781.7,
+    "wall": "2026-12-01T04:38:28.617Z",
+    "text": "There’s no time to reach the top—only seconds left. I’ll shout toward the ship as loud and long as I can."
+   }
+  ]
+ }
+]
